@@ -52,7 +52,7 @@ android {
     ndkVersion '27.0.12077973'
 
     defaultConfig {
-        applicationId 'com.couchsubs.mobile'
+        applicationId 'com.ps5altyazi.app'
         minSdk 26
         targetSdk 36
         // Masaüstü sürüm çizgisiyle aynı ad; kod beta numarasıdır ve her yayında artar. CI etiketten verebilir:
