@@ -3,7 +3,7 @@
 <!-- İngilizce arayüz (cihaz dili İngilizceyken). Türkçesi values/strings.xml; yeni metin ikisine birden eklenir. -->
 <resources>
     <string name="channel_translation">Subtitle translation</string>
-    <string name="notification_title">CouchSubs is translating</string>
+    <string name="notification_title">PS5 Altyazı is translating</string>
     <string name="notification_text">Reading subtitles and translating them into Turkish; keeps going while the screen is locked</string>
     <string name="stop">Stop translation</string>
     <string name="start">Start translation</string>
@@ -29,7 +29,7 @@
     <string name="phase_rejected_code">The PS5 rejected the connection (code %1$s). Another Remote Play app (PS Remote Play) may be open, or the PS5 may be in another session. Close PS Remote Play, restart the PS5, then try again.</string>
     <string name="phase_rejected">The PS5 didn\'t start the session. Another Remote Play app (PS Remote Play) may be open, or the PS5 may be in another session. Close PS Remote Play, restart the PS5, then try again.</string>
     <string name="phase_registration_invalid">The PS5 didn\'t accept this pairing. Pair the PS5 again with the second account in Settings.</string>
-    <string name="phase_console_closed_repeatedly">The PS5 ended Remote Play. While playing, choose your own main account on the PS5; don\'t play with the second account CouchSubs uses.</string>
+    <string name="phase_console_closed_repeatedly">The PS5 ended Remote Play. While playing, choose your own main account on the PS5; don\'t play with the second account PS5 Altyazı uses.</string>
     <string name="phase_reconnect_gave_up">The connection to the PS5 kept dropping, so reconnecting stopped. Make sure the PS5 is on and on the same network, then press Reconnect.</string>
     <string name="phase_unreachable">Can\'t reach the PS5. It will reconnect on its own when the PS5 is back on the network.</string>
     <string name="phase_console_closed">The PS5 ended Remote Play. This usually happens when the user is switched on the PS5 during the game. Reconnecting…</string>
@@ -87,7 +87,7 @@
     <string name="psn_browser">Open in browser</string>
     <string name="psn_browser_reopen">Open the browser again</string>
     <string name="psn_browser_title">Sign in in the browser</string>
-    <string name="psn_browser_body">Sign in with your second account in the browser that opens. When you finish, the browser does not come back to the app by itself: it stays on a remoteplay.dl.playstation.net page that only says \"redirect\". Tap the address bar, copy the whole address and switch back to CouchSubs. The app picks up the copied address by itself; if it does not, paste it below and tap Next.</string>
+    <string name="psn_browser_body">Sign in with your second account in the browser that opens. When you finish, the browser does not come back to the app by itself: it stays on a remoteplay.dl.playstation.net page that only says \"redirect\". Tap the address bar, copy the whole address and switch back to PS5 Altyazı. The app picks up the copied address by itself; if it does not, paste it below and tap Next.</string>
     <string name="psn_browser_google">Google sign-in does not open inside the app (Google does not allow it), so sign-in moved to the browser. You can choose \"Continue with Google\" there again.</string>
     <string name="psn_browser_field">Page address</string>
     <string name="psn_browser_wrong">This address has no sign-in code. It should start with https://remoteplay.dl.playstation.net/remoteplay/redirect?code=</string>
@@ -115,7 +115,7 @@
     <string name="pair_failed">Pairing failed: %1$s</string>
     <string name="target_title">Where should subtitles appear?</string>
     <string name="target_tv">On the TV, over the game</string>
-    <string name="target_tv_body">The CouchSubs TV app finds this phone by itself when opened. You can install the TV app from this phone in Settings; no computer needed.</string>
+    <string name="target_tv_body">The PS5 Altyazı TV app finds this phone by itself when opened. You can install the TV app from this phone in Settings; no computer needed.</string>
     <string name="target_phone">On this phone</string>
     <string name="target_both">Both</string>
     <string name="target_both_note">On the TV and on this phone</string>
@@ -124,7 +124,7 @@
     <string name="target_obs_body">Subtitles go only to OBS. The TV is not searched for and this phone shows no subtitle screen. In OBS on a computer on the same Wi-Fi, add a Browser source with this address (width 1920, height 1080).</string>
     <string name="main_target_both">%1$s and this phone</string>
     <string name="target_tvs_none">No TV seen on the network (it may be off; that\'s fine).</string>
-    <string name="target_tvs_none_help">No TV seen on the network. Is the TV on and on the same Wi-Fi? If the CouchSubs app is not on the TV, tap “Install the TV app from this phone” below. Using a monitor or a non-smart TV? Choose “On this phone”.</string>
+    <string name="target_tvs_none_help">No TV seen on the network. Is the TV on and on the same Wi-Fi? If the PS5 Altyazı app is not on the TV, tap “Install the TV app from this phone” below. Using a monitor or a non-smart TV? Choose “On this phone”.</string>
 
     <string name="main_phone_view">Subtitle screen</string>
     <string name="main_target">Subtitles</string>
@@ -215,11 +215,11 @@
     <string name="settings_display_mode_auto">Automatic</string>
     <string name="settings_display_mode_in_app">Inside the app</string>
     <string name="settings_display_mode_overlay">Overlay</string>
-    <string name="settings_display_mode_note">Automatic uses Overlay whenever the TV app allows it: the TV shows the PS5 on its own HDMI input and the subtitles appear on top. On some TVs the picture stays black inside the CouchSubs TV app. To show the PS5 inside the CouchSubs TV app instead, choose Inside the app; the TV app then never switches to Overlay by itself: if no picture arrives, it reopens the HDMI input and lists the inputs, and you can choose Overlay there. With Overlay the TV also keeps its picture mode, Game mode and HDR. The TV app from Google Play has no Overlay mode: there Automatic stays inside the app, and the TV says so on screen if Overlay is chosen.</string>
+    <string name="settings_display_mode_note">Automatic uses Overlay whenever the TV app allows it: the TV shows the PS5 on its own HDMI input and the subtitles appear on top. On some TVs the picture stays black inside the PS5 Altyazı TV app. To show the PS5 inside the PS5 Altyazı TV app instead, choose Inside the app; the TV app then never switches to Overlay by itself: if no picture arrives, it reopens the HDMI input and lists the inputs, and you can choose Overlay there. With Overlay the TV also keeps its picture mode, Game mode and HDR. The TV app from Google Play has no Overlay mode: there Automatic stays inside the app, and the TV says so on screen if Overlay is chosen.</string>
     <string name="settings_screen_on">Keep screen on</string>
     <string name="settings_screen_on_note">Translation to the TV keeps going when the phone is locked or the screen turns off. While the screen is off, though, Wi-Fi switches to power saving, and on some phones the connection can slow down or drop. The most reliable way is to leave the screen on and turn the brightness down.</string>
     <string name="background_limit_title">Translation may stop when the phone locks</string>
-    <string name="background_limit_body">Battery restrictions are on for CouchSubs on this phone. When the screen turns off, the phone\'s battery saver can slow down or cut the connection, or stop translation. In the settings that open, set CouchSubs to Unrestricted under Battery. On Vivo, Xiaomi and Oppo, also allow it to run in the background and to auto-start.</string>
+    <string name="background_limit_body">Battery restrictions are on for PS5 Altyazı on this phone. When the screen turns off, the phone\'s battery saver can slow down or cut the connection, or stop translation. In the settings that open, set PS5 Altyazı to Unrestricted under Battery. On Vivo, Xiaomi and Oppo, also allow it to run in the background and to auto-start.</string>
     <string name="background_limit_button">Open battery settings</string>
     <string name="close">Close</string>
     <!-- Kendi ürünlerimizin tanıtım popup'ı (promo.json) -->
@@ -253,11 +253,11 @@
     <string name="psn_password_safe_note">Sign-in happens on Sony\'s page</string>
     <string name="psn_why">Why a second account?</string>
     <string name="psn_why_body">When Remote Play connects with the same account, it takes over your session and controller. The second account only receives the picture; you keep playing with your own account and controller. The account is free, no PS Plus needed.</string>
-    <string name="subtitle_off_tip">Turn on the game\'s own subtitles: CouchSubs reads the English subtitles on screen, not the audio.</string>
+    <string name="subtitle_off_tip">Turn on the game\'s own subtitles: PS5 Altyazı reads the English subtitles on screen, not the audio.</string>
     <string name="game_phone_hint">The phone translation is off. Turn it on?</string>
     <string name="game_phone_hint_turn_on">Turn On</string>
-    <string name="psn_main_account_steps">To play without the connection dropping: 1. On the PS5, start the game with your MAIN account first. 2. Then start translating. 3. Don\'t switch users during the game; when you turn on the controller, choose your MAIN account. Don\'t play with the second account CouchSubs signs in with, or the controller will turn off by itself or won\'t work in the game.</string>
-    <string name="psn_main_account">When you turn on the controller to play, choose your MAIN account on the PS5. Don\'t play with the second account CouchSubs signs in with, or the controller will turn off by itself or won\'t work in the game.</string>
+    <string name="psn_main_account_steps">To play without the connection dropping: 1. On the PS5, start the game with your MAIN account first. 2. Then start translating. 3. Don\'t switch users during the game; when you turn on the controller, choose your MAIN account. Don\'t play with the second account PS5 Altyazı signs in with, or the controller will turn off by itself or won\'t work in the game.</string>
+    <string name="psn_main_account">When you turn on the controller to play, choose your MAIN account on the PS5. Don\'t play with the second account PS5 Altyazı signs in with, or the controller will turn off by itself or won\'t work in the game.</string>
     <string name="pair_found">%1$s found</string>
     <string name="pair_same_wifi">%1$s · same Wi-Fi</string>
     <string name="pair_code_note">The code is valid for 5 minutes. If something fails, the reason appears here.</string>
@@ -281,12 +281,12 @@
     <string name="target_unlisted">My TV isn\'t listed</string>
     <string name="target_unlisted_note">Supported TVs</string>
     <string name="target_unlisted_title">My TV isn\'t listed</string>
-    <string name="target_unlisted_body">CouchSubs works with LG (webOS 4+), Samsung (Tizen, 2019+) and Android TV / Google TV. Type the TV\'s IP address, or choose Android TV: its CouchSubs app finds this phone by itself.</string>
+    <string name="target_unlisted_body">PS5 Altyazı works with LG (webOS 4+), Samsung (Tizen, 2019+) and Android TV / Google TV. Type the TV\'s IP address, or choose Android TV: its PS5 Altyazı app finds this phone by itself.</string>
     <string name="target_ip_hint">IP address, e.g. 192.168.1.20</string>
     <string name="target_connect">Connect</string>
     <string name="target_search_again">Search again</string>
     <string name="target_tv_selected_note">This TV is used when translating. The first time, the TV asks for permission: accept it with the remote.</string>
-    <string name="target_android_tv_found">The CouchSubs app on Android TV finds this phone by itself when it is opened.</string>
+    <string name="target_android_tv_found">The PS5 Altyazı app on Android TV finds this phone by itself when it is opened.</string>
     <string name="main_ready">Ready</string>
     <string name="main_ready_body">Open the game on your PS5, then start.</string>
     <string name="main_ready_body_xbox">Open the game on your Xbox, then start.</string>
@@ -386,10 +386,6 @@
     <string name="settings_background_area">Background area</string>
     <string name="settings_background_fit">Fit the text</string>
     <string name="settings_background_band">Full-width band</string>
-    <string name="settings_corners">Corners</string>
-    <string name="settings_corners_round">Rounded</string>
-    <string name="settings_corners_square">Square</string>
-    <string name="settings_corners_note">Square: sharp corners, like the game\'s own subtitle background.</string>
     <string name="settings_background_note">A full-width band also covers the sides of the English subtitle.</string>
     <string name="settings_placement">Subtitle position on TV</string>
     <string name="settings_placement_cover">Cover</string>
@@ -401,16 +397,16 @@
     <string name="settings_ps5">PS5 and connection</string>
     <string name="settings_passcode">PS5 login passcode</string>
     <string name="settings_passcode_field">4 digits</string>
-    <string name="settings_passcode_note">Only needed if the second account has a login passcode on the PS5. CouchSubs enters it when the PS5 asks; it is stored encrypted on the phone.</string>
+    <string name="settings_passcode_note">Only needed if the second account has a login passcode on the PS5. PS5 Altyazı enters it when the PS5 asks; it is stored encrypted on the phone.</string>
     <string name="settings_about">About</string>
     <string name="settings_copyright">© 2026 Enmera · AGPL-3.0</string>
-    <string name="about_body">CouchSubs is free and open source (AGPL-3.0). Remote Play uses chiaki-ng (AGPL-3.0).</string>
+    <string name="about_body">PS5 Altyazı is free and open source (AGPL-3.0). Remote Play uses chiaki-ng (AGPL-3.0).</string>
     <string name="about_source">Source code</string>
     <string name="share_logs">Share logs</string>
     <string name="share_logs_note">Attach this file to your GitHub issue when reporting a problem, or send it to us.</string>
     <string name="log_send">Send log</string>
     <string name="log_send_title">Send the log?</string>
-    <string name="log_send_body">The log is sent to the CouchSubs server and deleted after 30 days. It contains device and network details (local addresses, PS5/Xbox name), settings and game text read from the screen. Your account password, PSN/Xbox session keys and translation engine keys are not sent.</string>
+    <string name="log_send_body">The log is sent to the PS5 Altyazı server and deleted after 30 days. It contains device and network details (local addresses, PS5/Xbox name), settings and game text read from the screen. Your account password, PSN/Xbox session keys and translation engine keys are not sent.</string>
     <string name="log_send_confirm">Send</string>
     <string name="log_sending">Sending…</string>
     <string name="log_sent">Sent. Your code: %1$s</string>
@@ -421,20 +417,20 @@
     <string name="main_packs_off">Off</string>
     <string name="packs_free">Free</string>
     <string name="packs_free_count">Free · %1$d games</string>
-    <string name="profile_no_account">CouchSubs has no accounts: your settings stay only on this phone. The app and game packs are free.</string>
+    <string name="profile_no_account">PS5 Altyazı has no accounts: your settings stay only on this phone. The app and game packs are free.</string>
     <string name="notify_disconnect">When the PS5 connection drops</string>
     <string name="notify_disconnect_xbox">When the Xbox connection drops</string>
     <string name="settings_background_pip">Keep translating in the background (Picture in Picture)</string>
-    <string name="settings_background_pip_short">When you leave CouchSubs while translating, the game picture and the live subtitle stay in a small window; reading and sending to the TV continue.</string>
+    <string name="settings_background_pip_short">When you leave PS5 Altyazı while translating, the game picture and the live subtitle stay in a small window; reading and sending to the TV continue.</string>
     <string name="tvinstall_entry">Install the TV app from this phone</string>
-    <string name="tvinstall_any_body">Installs and updates the CouchSubs TV app on your Samsung, LG or Android TV from this phone, without a computer. Looking for the TV on your network; you can change the brand later.</string>
+    <string name="tvinstall_any_body">Installs and updates the PS5 Altyazı TV app on your Samsung, LG or Android TV from this phone, without a computer. Looking for the TV on your network; you can change the brand later.</string>
     <string name="tvapp_update_title">A new version of the TV app is available</string>
-    <string name="tvapp_update_body">CouchSubs on the %1$s TV is %2$s, this phone has %3$s. Updating takes about a minute; keep the TV on and on the same Wi-Fi.</string>
+    <string name="tvapp_update_body">PS5 Altyazı on the %1$s TV is %2$s, this phone has %3$s. Updating takes about a minute; keep the TV on and on the same Wi-Fi.</string>
     <string name="tvapp_update_button">Update the TV app</string>
     <string name="tvapp_update_short">Update available: %1$s</string>
-    <string name="tvapp_stale_running">CouchSubs on the TV is still running an old version (%1$s). On the TV, close CouchSubs and open it again.</string>
+    <string name="tvapp_stale_running">PS5 Altyazı on the TV is still running an old version (%1$s). On the TV, close PS5 Altyazı and open it again.</string>
     <string name="tvinstall_title">Install the TV app</string>
-    <string name="tvinstall_body">Installs the CouchSubs TV app on your Samsung TV from this phone, without a computer. The phone and the TV must be on the same Wi-Fi.</string>
+    <string name="tvinstall_body">Installs the PS5 Altyazı TV app on your Samsung TV from this phone, without a computer. The phone and the TV must be on the same Wi-Fi.</string>
     <string name="tvinstall_supported">Samsung TVs and smart monitors (2016 and later; 2016–2018 models are experimental).</string>
     <string name="tvinstall_tvs">Samsung TVs on the network</string>
     <string name="tvinstall_searching">Looking for TVs…</string>
@@ -465,10 +461,10 @@
     <string name="tvinstall_step_uninstalling">Removing the old copy from the TV…</string>
     <string name="tvinstall_step_launching">Opening the app on the TV…</string>
     <string name="tvinstall_step_play">The Google Play page opened on the TV: press Install (or Update) with the TV remote. The app opens by itself once it is installed.</string>
-    <string name="tvinstall_done">Installed: CouchSubs %1$s is opening on the TV.</string>
-    <string name="tvinstall_next">CouchSubs opens its waiting screen on the TV. Even if it mentions a computer, that is not an error: the TV is waiting for the phone. Now tap Start translation on the home screen; the TV finds this phone by itself.</string>
+    <string name="tvinstall_done">Installed: PS5 Altyazı %1$s is opening on the TV.</string>
+    <string name="tvinstall_next">PS5 Altyazı opens its waiting screen on the TV. Even if it mentions a computer, that is not an error: the TV is waiting for the phone. Now tap Start translation on the home screen; the TV finds this phone by itself.</string>
     <string name="tvinstall_go_home">Go to the home screen</string>
-    <string name="tvinstall_up_to_date">CouchSubs %1$s is already on the TV; opening it.</string>
+    <string name="tvinstall_up_to_date">PS5 Altyazı %1$s is already on the TV; opening it.</string>
     <string name="tvinstall_details">Details: %1$s</string>
     <string name="tvinstall_share_log">Share the install log</string>
     <string name="tvinstall_signin_title">Samsung sign-in</string>
@@ -476,32 +472,32 @@
     <string name="tvinstall_signin_loading">Opening Samsung\'s sign-in page…</string>
     <string name="tvinstall_signin_loading_hint">If the page doesn\'t appear, tap Open in browser above to sign in in your phone\'s browser.</string>
     <string name="tvinstall_signin_failed">Samsung\'s sign-in page didn\'t open</string>
-    <string name="tvinstall_signin_failed_hint">You can try again, or sign in in your phone\'s browser. When you\'re done, come back to CouchSubs; the install continues by itself.</string>
+    <string name="tvinstall_signin_failed_hint">You can try again, or sign in in your phone\'s browser. When you\'re done, come back to PS5 Altyazı; the install continues by itself.</string>
     <string name="webview_out_of_memory">The phone ran out of memory for the in-app browser. Close apps running in the background and try again, or sign in in your browser.</string>
     <string name="tvinstall_maintenance">If the TV shows “Server under maintenance”, it cannot reach Samsung\'s servers: check the TV\'s internet connection and its date and time, restart the TV and try again.</string>
-    <string name="tvinstall_samsung_server">If the TV shows “Unable to connect to Samsung server” (AS400): this warning comes from the TV itself; the TV can\'t reach Samsung\'s servers. Check the TV\'s internet connection, unplug the TV and plug it back in after 30 seconds. To install CouchSubs, enter this device\'s address as Host PC IP.</string>
+    <string name="tvinstall_samsung_server">If the TV shows “Unable to connect to Samsung server” (AS400): this warning comes from the TV itself; the TV can\'t reach Samsung\'s servers. Check the TV\'s internet connection, unplug the TV and plug it back in after 30 seconds. To install PS5 Altyazı, enter this device\'s address as Host PC IP.</string>
     <string name="tvinstall_err_unreachable">The TV did not accept this phone. In the TV\'s Developer mode window, check that Host PC IP is this phone\'s address (%1$s), then restart the TV fully: hold the power button until the Samsung logo appears (about 5 seconds), or unplug the TV for 30 seconds.</string>
     <string name="tvinstall_err_other_network">The TV (%1$s) and this phone (%2$s) are on different networks, so the TV refuses the phone. Connect both to the same Wi-Fi (not a guest network or a second router), type the phone\'s new address as Host PC IP on the TV, then restart the TV fully (hold the power button until the Samsung logo appears, about 5 seconds).</string>
     <string name="tvinstall_err_not_restarted">The TV\'s settings are right (Developer mode on, Host PC IP %1$s), but the TV has not fully restarted since then, so it does not accept the phone yet. Hold the power button on the remote until the TV turns off and comes back on with the Samsung logo (about 5 seconds), or unplug the TV for 30 seconds, then try again.</string>
     <string name="tvinstall_err_other_ip">The TV\'s Host PC IP is %1$s, but this phone\'s address is %2$s. In the TV\'s Developer mode window, set Host PC IP to %2$s, then restart the TV fully (hold the power button until the Samsung logo appears, about 5 seconds).</string>
     <string name="tvinstall_err_dev_off">Developer mode is off on the TV. Turn it on with the steps above, type this phone\'s address (%1$s) as Host PC IP, then restart the TV fully (hold the power button until the Samsung logo appears, about 5 seconds).</string>
     <string name="tvinstall_host_pc_steps">On the TV: Apps › press 1 2 3 4 5 › Developer mode On, Host PC IP = this device\'s IP (%1$s), then restart the TV.</string>
-    <string name="tvinstall_err_too_old">This Samsung TV is too old for the CouchSubs TV app (2016 models and later are supported).</string>
+    <string name="tvinstall_err_too_old">This Samsung TV is too old for the PS5 Altyazı TV app (2016 models and later are supported).</string>
     <string name="tvinstall_err_login">Samsung sign-in did not complete. Try again and finish signing in on the page that opens.</string>
     <string name="tvinstall_err_certificate">Samsung did not issue the signing certificate. Try again in a few minutes.</string>
     <string name="tvinstall_err_space">The TV is out of free space. Remove an app you do not use from the TV and try again.</string>
-    <string name="tvinstall_err_mismatch">A CouchSubs TV app signed on another device is still on the TV and could not be removed. On the TV, open Apps, select CouchSubs, delete it and try again.</string>
-    <string name="tvinstall_err_rejected">The TV did not accept the signing certificate. Make sure the TV is connected to the internet (it checks the certificate with Samsung) and its date and time are right (Settings › General › System Manager › Time), then try again. CouchSubs gets a new certificate, so you sign in to Samsung once more.</string>
+    <string name="tvinstall_err_mismatch">A PS5 Altyazı TV app signed on another device is still on the TV and could not be removed. On the TV, open Apps, select PS5 Altyazı, delete it and try again.</string>
+    <string name="tvinstall_err_rejected">The TV did not accept the signing certificate. Make sure the TV is connected to the internet (it checks the certificate with Samsung) and its date and time are right (Settings › General › System Manager › Time), then try again. PS5 Altyazı gets a new certificate, so you sign in to Samsung once more.</string>
     <string name="tvinstall_err_clock">The TV\'s clock is behind, so the new certificate is not valid for it yet. Set the TV\'s date and time (Settings › General › System Manager › Time) or wait a few minutes, then try again.</string>
-    <string name="tvinstall_err_blocked">The TV refuses CouchSubs because an earlier CouchSubs is still registered on it (Tizen error 118, -22), even if it no longer appears among the apps. If CouchSubs is among the TV\'s apps, delete it there and try again. Otherwise reset Smart Hub (Settings › Support › Device Care › Self Diagnosis › Reset Smart Hub) and try again. Resetting Smart Hub also removes the other apps you downloaded.</string>
+    <string name="tvinstall_err_blocked">The TV refuses PS5 Altyazı because an earlier PS5 Altyazı is still registered on it (Tizen error 118, -22), even if it no longer appears among the apps. If PS5 Altyazı is among the TV\'s apps, delete it there and try again. Otherwise reset Smart Hub (Settings › Support › Device Care › Self Diagnosis › Reset Smart Hub) and try again. Resetting Smart Hub also removes the other apps you downloaded.</string>
     <string name="tvinstall_err_connection">The connection to the TV dropped during the install. Keep the TV on and on the same Wi-Fi as this phone, keep the phone\'s screen on, then try again.</string>
     <string name="tvinstall_err_failed">The TV app could not be installed. Try again; if it fails again, send us the install log.</string>
     <string name="tvinstall_err_package_missing">This phone app does not contain the TV package. Update the app and try again.</string>
     <string name="tvinstall_brand_samsung">Samsung</string>
     <string name="tvinstall_brand_android">Android TV</string>
     <string name="tvinstall_brand_lg">LG</string>
-    <string name="tvinstall_lg_body">Installs the CouchSubs TV app on your LG TV (webOS) from this phone, without a computer. The phone and the TV must be on the same Wi-Fi.</string>
-    <string name="tvinstall_lg_supported">Needs LG\'s Developer Mode app on the TV and a free LG developer account. CouchSubs extends the developer mode session for you.</string>
+    <string name="tvinstall_lg_body">Installs the PS5 Altyazı TV app on your LG TV (webOS) from this phone, without a computer. The phone and the TV must be on the same Wi-Fi.</string>
+    <string name="tvinstall_lg_supported">Needs LG\'s Developer Mode app on the TV and a free LG developer account. PS5 Altyazı extends the developer mode session for you.</string>
     <string name="tvinstall_lg_tvs">LG TVs on the network</string>
     <string name="tvinstall_lg_none">No LG TV found. Is the TV on and on the same Wi-Fi? You can also type its address below (on the TV: Settings › General › Network › the connected network).</string>
     <string name="tvinstall_lg_passphrase">Passphrase (on the TV screen, 6 characters)</string>
@@ -511,7 +507,7 @@
     <string name="tvinstall_lg_step2">2. On the TV, install the Developer Mode app from the LG Content Store, open it, sign in with your account and turn on Dev Mode Status. The TV restarts.</string>
     <string name="tvinstall_lg_step3">3. Open the Developer Mode app again and turn on Key Server. Leave the app on screen; a 6-character Passphrase appears at the bottom left.</string>
     <string name="tvinstall_lg_step4">4. Type the Passphrase above and press Install and open. The passphrase is only needed for the first install.</string>
-    <string name="tvinstall_lg_session_note">Developer mode stays on for at most 1000 hours. CouchSubs extends it by itself once a day while the phone can reach the TV.</string>
+    <string name="tvinstall_lg_session_note">Developer mode stays on for at most 1000 hours. PS5 Altyazı extends it by itself once a day while the phone can reach the TV.</string>
     <string name="tvinstall_lg_tv_says">TV says: %1$s</string>
     <string name="tvinstall_lg_err_unreachable">The TV did not respond. Make sure the TV is on and on the same Wi-Fi as this phone, and that Dev Mode Status is on in the Developer Mode app.</string>
     <string name="tvinstall_lg_err_restart_needed">Developer mode looks on (the TV\'s Key Server answers), but the TV refuses the install connection. Unplug the TV for 30 seconds and plug it back in (or press RESTART in the Developer Mode app), then open the Developer Mode app, check that Dev Mode Status is on, turn on Key Server and try again. On some TVs that use webOS Hub this connection may be closed in the TV\'s software; the TV app then cannot be installed this way.</string>
@@ -525,7 +521,7 @@
     <string name="tvinstall_step_pairing">Pairing with the TV…</string>
     <string name="tvinstall_step_approve">On the TV, answer Allow to “Allow USB debugging?” (tick “Always allow from this device”).</string>
     <string name="tvinstall_step_key">Getting the developer key from the TV…</string>
-    <string name="tvinstall_android_body">Installs the CouchSubs Android TV app on your Android TV or Google TV from this phone, without a computer. The phone and the TV must be on the same Wi-Fi.</string>
+    <string name="tvinstall_android_body">Installs the PS5 Altyazı Android TV app on your Android TV or Google TV from this phone, without a computer. The phone and the TV must be on the same Wi-Fi.</string>
     <string name="tvinstall_android_supported">Debugging must be on in the TV\'s developer options. Leave it on so updates can be installed.</string>
     <string name="tvinstall_android_tvs">Android TVs on the network</string>
     <string name="tvinstall_android_none">No Android TV found. Is the TV on and on the same Wi-Fi? You can also type its address below (on the TV: Settings › Network &amp; Internet › the connected network).</string>
@@ -545,11 +541,11 @@
     <string name="tvinstall_android_step1">1. Turn on developer options: on the TV, open Settings › System (or Device Preferences) › About and press the Android TV OS build row 7 times.</string>
     <string name="tvinstall_android_step2">2. In Settings › System › Developer options, turn on USB debugging. Some TVs also have “Network debugging” or “ADB over network”; turn that on too.</string>
     <string name="tvinstall_android_step3">3. Press Install and open. When the TV asks “Allow USB debugging?”, tick “Always allow from this device” and choose Allow. If it cannot connect, try the Wireless debugging option (Android 11 and later, Google TV).</string>
-    <string name="tvinstall_android_wireless_step2">2. Open Settings › Developer options › Wireless debugging and turn it on. Type the “IP address &amp; Port” at the top of that screen as the TV\'s address. If you type only the IP address, CouchSubs looks up the port itself.</string>
+    <string name="tvinstall_android_wireless_step2">2. Open Settings › Developer options › Wireless debugging and turn it on. Type the “IP address &amp; Port” at the top of that screen as the TV\'s address. If you type only the IP address, PS5 Altyazı looks up the port itself.</string>
     <string name="tvinstall_android_wireless_step3">3. The first time, press “Pair device with pairing code”; type the “IP address &amp; Port” and the “Wi-Fi pairing code” from that window (its port is different from the one above), and press Install and open while the window is still open.</string>
     <string name="tvinstall_android_replace">Remove the TV\'s copy and install</string>
     <string name="tvinstall_foreign_title">Another App Is Installed</string>
-    <string name="tvinstall_foreign_body">Another app on this TV is using the CouchSubs identity. Remove it and install CouchSubs?</string>
+    <string name="tvinstall_foreign_body">Another app on this TV is using the PS5 Altyazı identity. Remove it and install PS5 Altyazı?</string>
     <string name="tvinstall_foreign_replace">Remove And Install</string>
     <string name="tvinstall_android_err_unreachable">The TV did not respond. Make sure the TV is on and on the same Wi-Fi as this phone, and that debugging is on in its developer options. With wireless debugging the port changes every time; type the one on the screen.</string>
     <string name="tvinstall_android_try_wireless">Try with wireless debugging</string>
@@ -557,9 +553,9 @@
     <string name="tvinstall_android_err_not_approved">Debugging was not allowed on the TV. Try again and choose Allow on the TV.</string>
     <string name="tvinstall_android_err_not_paired">The TV does not know this phone. With wireless debugging, pair first: press “Pair device with pairing code” on the TV, type the address and the code from that window and try again.</string>
     <string name="tvinstall_android_err_pairing">Pairing failed: the code is wrong or the pairing window on the TV closed. Open the window again, type the new code and port and try again.</string>
-    <string name="tvinstall_android_err_play_copy">CouchSubs on the TV was installed from Google Play and this version could not be installed over it. You can keep using the Play version; Play brings the update itself. To install this version now, the button below removes the TV\'s copy and installs the new one (the TV app\'s settings are deleted).</string>
-    <string name="tvinstall_android_err_other_copy">CouchSubs TV on the TV is signed with another key (0.9.18 and earlier were signed with an old key) or is newer than this phone\'s, so this version cannot be installed over it. The button below removes the TV\'s copy and installs the new one; the TV app\'s settings are deleted. If that fails, on the TV go to Settings › Apps › CouchSubs TV › Uninstall, then press Install and open here.</string>
-    <string name="tvinstall_android_err_remove_manually">The old CouchSubs TV could not be removed from the TV, so the new one cannot be installed. Remove it on the TV yourself: Settings › Apps › See all apps › CouchSubs TV › Uninstall. Then press Install and open here.</string>
+    <string name="tvinstall_android_err_play_copy">PS5 Altyazı on the TV was installed from Google Play and this version could not be installed over it. You can keep using the Play version; Play brings the update itself. To install this version now, the button below removes the TV\'s copy and installs the new one (the TV app\'s settings are deleted).</string>
+    <string name="tvinstall_android_err_other_copy">PS5 Altyazı TV on the TV is signed with another key (0.9.18 and earlier were signed with an old key) or is newer than this phone\'s, so this version cannot be installed over it. The button below removes the TV\'s copy and installs the new one; the TV app\'s settings are deleted. If that fails, on the TV go to Settings › Apps › PS5 Altyazı TV › Uninstall, then press Install and open here.</string>
+    <string name="tvinstall_android_err_remove_manually">The old PS5 Altyazı TV could not be removed from the TV, so the new one cannot be installed. Remove it on the TV yourself: Settings › Apps › See all apps › PS5 Altyazı TV › Uninstall. Then press Install and open here.</string>
     <string name="history">History</string>
     <string name="history_note">The last %1$d translated lines are kept on this phone.</string>
     <string name="history_empty">No subtitles yet. Lines translated in this and earlier sessions appear here.</string>
@@ -616,8 +612,8 @@
     <string name="metrics_delay">Delay %1$d ms</string>
     <string name="settings_test_subtitle">Test on TV</string>
     <string name="settings_test_needs_start">Start translation first; the test subtitle shows once the TV app connects to the phone.</string>
-    <string name="settings_test_tv_not_connected">The test subtitle did not reach the TV because the TV app is not connected. Open CouchSubs on the TV. If the TV shows a 6-digit code, don\'t type it anywhere: approve it in the “Pair this TV?” window that opens on this phone, then test again.</string>
-    <string name="settings_pair_tv_note">Pairing is open for 2 minutes. Open CouchSubs on the TV; if the TV says pairing did not finish, press OK on its remote. When the TV shows a code, approve it in the window that opens on this phone.</string>
+    <string name="settings_test_tv_not_connected">The test subtitle did not reach the TV because the TV app is not connected. Open PS5 Altyazı on the TV. If the TV shows a 6-digit code, don\'t type it anywhere: approve it in the “Pair this TV?” window that opens on this phone, then test again.</string>
+    <string name="settings_pair_tv_note">Pairing is open for 2 minutes. Open PS5 Altyazı on the TV; if the TV says pairing did not finish, press OK on its remote. When the TV shows a code, approve it in the window that opens on this phone.</string>
     <string name="test_subtitle_text">This is a test subtitle. Can you see it on top of the game?</string>
     <!-- Xbox (Beta) -->
     <string name="error_xbox_not_ready">Sign in with your Microsoft account and choose your Xbox first.</string>
@@ -652,7 +648,7 @@
     <string name="xbox_login_button">Sign in with Microsoft</string>
     <string name="xbox_login_code">Your code (tap to copy):</string>
     <string name="xbox_login_how">Tap the button to get a code. The Microsoft sign-in page doesn\'t open inside the app: you enter the code at microsoft.com/link in your browser.</string>
-    <string name="xbox_login_steps">1. The code is copied and microsoft.com/link is open in your browser. If it didn\'t open, tap the link above.\n2. Paste the code, sign in with the Microsoft account you use on your Xbox and allow access.\n3. Come back to CouchSubs; sign-in finishes on its own.</string>
+    <string name="xbox_login_steps">1. The code is copied and microsoft.com/link is open in your browser. If it didn\'t open, tap the link above.\n2. Paste the code, sign in with the Microsoft account you use on your Xbox and allow access.\n3. Come back to PS5 Altyazı; sign-in finishes on its own.</string>
     <string name="xbox_login_copy">Copy the code</string>
     <string name="xbox_login_no_browser">Couldn\'t open a browser. Open %1$s on another device and enter the code there.</string>
     <string name="xbox_login_open">Open the Microsoft page</string>
@@ -685,10 +681,10 @@
     <string name="channel_connection">Connection</string>
     <string name="connection_lost_title">PS5 connection lost</string>
     <string name="connection_lost_title_xbox">Xbox connection lost</string>
-    <string name="connection_lost_body">Subtitles stopped. Open CouchSubs to reconnect.</string>
+    <string name="connection_lost_body">Subtitles stopped. Open PS5 Altyazı to reconnect.</string>
     <string name="tv_lost_away_title">TV connection lost</string>
-    <string name="tv_lost_away_body">The TV lost the connection while CouchSubs was in the background. Keep CouchSubs open while you play; open it now and it reconnects by itself.</string>
-    <string name="tv_lost_away_note">Keep CouchSubs open: the TV lost the connection while CouchSubs was in the background, so subtitles stayed on the phone. Keep the app on screen while you play; it reconnects to the TV by itself.</string>
+    <string name="tv_lost_away_body">The TV lost the connection while PS5 Altyazı was in the background. Keep PS5 Altyazı open while you play; open it now and it reconnects by itself.</string>
+    <string name="tv_lost_away_note">Keep PS5 Altyazı open: the TV lost the connection while PS5 Altyazı was in the background, so subtitles stayed on the phone. Keep the app on screen while you play; it reconnects to the TV by itself.</string>
     <string name="psn_sign_out">Sign out of PSN and reset the account</string>
     <string name="psn_sign_out_title">Sign out of PSN?</string>
     <string name="psn_sign_out_body">The second PSN account and the PS5 pairing are removed from this phone. To translate again, sign in with Sony and pair the PS5 again.</string>
@@ -724,17 +720,17 @@
     <string name="second_screen_offline">Connect to Wi-Fi to show subtitles on another device.</string>
     <string name="tv_pair_expired">The pairing request expired. Try again on the TV.</string>
     <!-- TV uygulamasını kendiliğinden açma: ana ekrandaki yönlendirme ve kurulumun son adımı (Mac/iPhone/Windows ile aynı). -->
-    <string name="tv_open_on_tv_android">If CouchSubs didn\'t open on the TV by itself, open it on the TV: on Android TV it\'s under Apps.</string>
-    <string name="tv_open_on_tv_app_list">If CouchSubs didn\'t open on the TV by itself, open it on the TV: it\'s in the TV\'s app list.</string>
+    <string name="tv_open_on_tv_android">If PS5 Altyazı didn\'t open on the TV by itself, open it on the TV: on Android TV it\'s under Apps.</string>
+    <string name="tv_open_on_tv_app_list">If PS5 Altyazı didn\'t open on the TV by itself, open it on the TV: it\'s in the TV\'s app list.</string>
     <string name="tv_open_unreachable">Couldn\'t open it automatically: the TV didn\'t answer. Is the TV on and on the same Wi-Fi as this device?</string>
     <string name="tv_open_not_paired">Couldn\'t open it automatically: this device has no permission from the TV yet. Connect the TV again and allow it on the TV.</string>
     <string name="tv_open_debug_off">Couldn\'t open it automatically: the TV can\'t be reached for debugging. Is the TV on, with network debugging on in Developer options?</string>
     <string name="tv_open_debug_not_approved">Couldn\'t open it automatically: the TV hasn\'t allowed debugging from this device. Reinstall the TV app and allow it on the TV.</string>
-    <string name="tv_open_not_opened">Couldn\'t open it automatically: the TV got the open command but didn\'t open CouchSubs. Open it on the TV with the remote.</string>
-    <string name="tv_open_not_installed">Couldn\'t open it automatically: the TV didn\'t confirm that the CouchSubs TV app is installed, so no open command was sent. Install the TV app, then try again. If the TV shows “Unable to connect to Samsung server” (AS400), the TV can\'t reach Samsung\'s servers: check its internet connection and unplug it for 30 seconds.</string>
+    <string name="tv_open_not_opened">Couldn\'t open it automatically: the TV got the open command but didn\'t open PS5 Altyazı. Open it on the TV with the remote.</string>
+    <string name="tv_open_not_installed">Couldn\'t open it automatically: the TV didn\'t confirm that the PS5 Altyazı TV app is installed, so no open command was sent. Install the TV app, then try again. If the TV shows “Unable to connect to Samsung server” (AS400), the TV can\'t reach Samsung\'s servers: check its internet connection and unplug it for 30 seconds.</string>
     <string name="tv_open_try">Try opening automatically</string>
     <string name="tv_reconnecting">Lost the TV connection, reconnecting…</string>
-    <string name="tv_open_wizard_note">Every time you start translating, CouchSubs tries to open the TV app by itself. If it doesn\'t open, open CouchSubs on the TV.</string>
+    <string name="tv_open_wizard_note">Every time you start translating, PS5 Altyazı tries to open the TV app by itself. If it doesn\'t open, open PS5 Altyazı on the TV.</string>
     <string name="engine_local">Local model</string>
     <string name="local_ai_address">Server address</string>
     <string name="local_ai_model">Model name</string>
@@ -834,7 +830,7 @@
     <string name="set_linked">Linked</string>
     <string name="set_sent">Sent</string>
     <string name="set_pair_the_tv">Pair the TV</string>
-    <string name="set_open_on_tv">Open CouchSubs on the TV</string>
+    <string name="set_open_on_tv">Open PS5 Altyazı on the TV</string>
     <string name="set_opening_on_tv">Opening on the TV…</string>
     <string name="set_pairing_waiting">Pairing… Approve the request in the window that opens.</string>
     <string name="set_tv_open_failed">The TV app did not connect. Make sure the TV is on and on the same network, then try again.</string>
@@ -850,7 +846,7 @@
     <string name="set_language_note">Online engines only translate English games. Other game languages use the free translation.</string>
     <string name="hdmi_step">TV input</string>
     <string name="hdmi_title">Which TV Input Is the PS5 Plugged Into?</string>
-    <string name="hdmi_body">CouchSubs opens this input on the TV to show subtitles over the game. If the wrong input is chosen, the screen stays black.</string>
+    <string name="hdmi_body">PS5 Altyazı opens this input on the TV to show subtitles over the game. If the wrong input is chosen, the screen stays black.</string>
     <string name="hdmi_auto">I Don\'t Know, Try Them in Turn</string>
     <string name="hdmi_auto_note">We open the inputs one by one; you confirm when you see the picture.</string>
     <string name="hdmi_how">How Do I Tell?</string>
@@ -1000,9 +996,9 @@
     <string name="ss_placement_above_note">The Turkish line sits just above the English subtitle.</string>
     <string name="ss_placement_below_note">The Turkish line sits just below the English subtitle.</string>
     <string name="ss_placement_fixed_note">The Turkish line always stays at the height you choose.</string>
-    <string name="ss_data_privacy_note">How CouchSubs uses your data.</string>
-    <string name="ss_help_note">Answers to common questions on the CouchSubs site.</string>
-    <string name="ss_about_note">About CouchSubs</string>
+    <string name="ss_data_privacy_note">How PS5 Altyazı uses your data.</string>
+    <string name="ss_help_note">Answers to common questions on the PS5 Altyazı site.</string>
+    <string name="ss_about_note">About PS5 Altyazı</string>
     <string name="ss_log_send_note">Sends this session\'s log so a problem can be looked into; you get a code to share.</string>
     <string name="ss_setup_again_q">Set up again?</string>
     <string name="ss_setup_again_confirm">Set up again</string>
@@ -1010,9 +1006,4 @@
     <string name="ss_other_engine">Other Engine</string>
     <string name="ss_other_engine_note">OpenAI, Claude or DeepSeek with your own key.</string>
     <string name="ss_placement_note">On the TV and in OBS: where the Turkish line sits next to the English subtitle.</string>
-    <string name="dim_screen">Dim Screen</string>
-    <string name="dim_screen_hint">Tap to wake</string>
-    <string name="ss_screen">Screen</string>
-    <string name="set_dim_on_start">Dim the Screen When Translation Starts</string>
-    <string name="set_dim_on_start_note">Translation keeps running on a black screen: it saves battery and doesn\'t light up a dark room. Touch the screen, click or press a key to bring it back.</string>
 </resources>
