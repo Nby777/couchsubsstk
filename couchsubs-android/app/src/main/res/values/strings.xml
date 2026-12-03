@@ -2,6 +2,11 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- Mobil metinler "sen" diliyle (TASARIM-MOBIL.md örnekleri). İngilizcesi values-en/strings.xml'de; yeni metin ikisine birden eklenir. -->
 <resources>
+    <string name="settings_corners_note">Customize the screen corners</string>
+
+<string name="settings_corners_round">Rounded Corners</string>
+
+<string name="settings_corners_square">Square Corners</string>
     <string name="app_name">My Application</string>
     <string name="dim_screen">Dim Screen</string>
     <string name="dim_screen_hint">Adjust screen dimming level</string>
