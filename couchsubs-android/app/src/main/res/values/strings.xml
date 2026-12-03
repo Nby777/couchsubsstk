@@ -2,6 +2,10 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- Mobil metinler "sen" diliyle (TASARIM-MOBIL.md örnekleri). İngilizcesi values-en/strings.xml'de; yeni metin ikisine birden eklenir. -->
 <resources>
+    <string name="app_name">My Application</string>
+    <string name="dim_screen">Dim Screen</string>
+    <string name="dim_screen_hint">Adjust screen dimming level</string>
+    <string name="settings_corners">Corner Settings</string>
     <string name="channel_translation">Altyazı çevirisi</string>
     <string name="notification_title">PS5 Altyazı çeviriyor</string>
     <string name="notification_text">Altyazılar okunup Türkçeye çevriliyor; ekran kilitliyken de sürer</string>
