@@ -433,8 +433,7 @@
     <string name="notify_disconnect">When the PS5 connection drops</string>
     <string name="notify_disconnect_xbox">When the Xbox connection drops</string>
     <string name="settings_background_pip">Keep translating in the background (Picture in Picture)</string>
-    <string name="settings_background_pip_short">When you leave PS5 Altyazı while translating, the game picture and the live subtitle stay in a small window; reading and sending to the TV continue.</string>
-    <string name="tvinstall_entry">Install the TV app from this phone</string>
+<string name="settings_background_pip_short">When you leave CouchSubs while translating, the game picture and the live subtitle stay in a small window; reading and sending to the TV continue.</string>    <string name="tvinstall_entry">Install the TV app from this phone</string>
     <string name="tvinstall_any_body">Installs and updates the PS5 Altyazı TV app on your Samsung, LG or Android TV from this phone, without a computer. Looking for the TV on your network; you can change the brand later.</string>
     <string name="tvapp_update_title">A new version of the TV app is available</string>
     <string name="tvapp_update_body">PS5 Altyazı on the %1$s TV is %2$s, this phone has %3$s. Updating takes about a minute; keep the TV on and on the same Wi-Fi.</string>
