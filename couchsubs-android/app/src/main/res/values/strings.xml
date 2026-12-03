@@ -2,6 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- Mobil metinler "sen" diliyle (TASARIM-MOBIL.md örnekleri). İngilizcesi values-en/strings.xml'de; yeni metin ikisine birden eklenir. -->
 <resources>
+    <string name="ss_screen">Screen</string>
     <string name="set_dim_on_start">Dim Screen on Start</string>
 <string name="set_dim_on_start_note">Automatically dim the screen when the app starts</string>
     <string name="settings_corners_note">Customize the screen corners</string>
