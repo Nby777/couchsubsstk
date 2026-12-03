@@ -2,6 +2,18 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- İngilizce arayüz (cihaz dili İngilizceyken). Türkçesi values/strings.xml; yeni metin ikisine birden eklenir. -->
 <resources>
+    <string name="dim_screen">Dim Screen</string>
+<string name="dim_screen_hint">Adjust screen dimming level</string>
+<string name="settings_corners">Corner Settings</string>
+
+<string name="settings_corners_note">Customize the screen corners</string>
+<string name="settings_corners_round">Rounded Corners</string>
+<string name="settings_corners_square">Square Corners</string>
+
+<string name="set_dim_on_start">Dim Screen on Start</string>
+<string name="set_dim_on_start_note">Automatically dim the screen when the app starts</string>
+
+<string name="ss_screen">Screen</string>
     <string name="channel_translation">Subtitle translation</string>
     <string name="notification_title">PS5 Altyazı is translating</string>
     <string name="notification_text">Reading subtitles and translating them into Turkish; keeps going while the screen is locked</string>
