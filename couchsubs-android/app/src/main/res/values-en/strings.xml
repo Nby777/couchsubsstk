@@ -411,7 +411,7 @@
     <string name="settings_passcode_field">4 digits</string>
     <string name="settings_passcode_note">Only needed if the second account has a login passcode on the PS5. PS5 Altyazı enters it when the PS5 asks; it is stored encrypted on the phone.</string>
     <string name="settings_about">About</string>
-    <string name="settings_copyright">© 2026 Enmera · AGPL-3.0</string>
+    <string name="settings_copyright">© 2026 Enmera · AGPL-3.0 · Modified by ST Studio</string>
     <string name="about_body">PS5 Altyazı is free and open source (AGPL-3.0). Remote Play uses chiaki-ng (AGPL-3.0).</string>
     <string name="about_source">Source code</string>
     <string name="share_logs">Share logs</string>
@@ -573,7 +573,7 @@
     <string name="history_copied">Copied</string>
     <string name="history_copy">Copy</string>
     <string name="developer_label">Developer</string>
-    <string name="developer_a11y">Developer: Enmera</string>
+    <string name="developer_a11y">Developer: ST Studio</string>
     <string name="history_clear">Clear</string>
     <string name="history_clear_title">Clear the history?</string>
     <string name="history_clear_body">All saved lines are removed from this phone.</string>
@@ -1017,4 +1017,18 @@
     <string name="ss_other_engine">Other Engine</string>
     <string name="ss_other_engine_note">OpenAI, Claude or DeepSeek with your own key.</string>
     <string name="ss_placement_note">On the TV and in OBS: where the Turkish line sits next to the English subtitle.</string>
+    <string name="set_color_rose">Rose</string>
+    <string name="set_color_hot_pink">Hot Pink</string>
+    <string name="set_color_orchid">Orchid</string>
+    <string name="set_color_lavender">Lavender</string>
+    <string name="set_color_coral">Coral</string>
+    <string name="set_color_sky">Sky</string>
+    <string name="set_color_royal_blue">Royal Blue</string>
+    <string name="set_color_steel">Steel</string>
+    <string name="set_color_teal">Teal</string>
+    <string name="set_color_mint">Mint</string>
+    <string name="set_color_lime">Lime</string>
+    <string name="set_color_gold">Gold</string>
+    <string name="set_color_peach">Peach</string>
+    <string name="set_color_silver">Silver</string>
 </resources>

@@ -391,7 +391,7 @@ object AdCatalog {
 @Composable
 fun AdBand() {
     val context = LocalContext.current
-    val items = remember { AdCatalog.band(context) }
+    val items = remember { AdCatalog.band(context).take(0) }
     if (items.isEmpty()) return
     val gate = motionGate()
     var index by remember { mutableIntStateOf(0) }

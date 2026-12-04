@@ -909,20 +909,15 @@ fun LogoMark(height: Dp = 24.dp) {
         rect(282f, 290f, 460f, 320f, 52f, back)
         rect(367f, 362f, 290f, 50f, 25f, amber)
         rect(414f, 436f, 196f, 50f, 25f, amber)
-        rect(262f, 690f, 40f, 44f, 12f, seat)
-        rect(722f, 690f, 40f, 44f, 12f, seat)
-        rect(202f, 446f, 112f, 254f, 56f, seat)
-        rect(710f, 446f, 112f, 254f, 56f, seat)
-        rect(202f, 574f, 620f, 126f, 56f, seat)
     }
 }
 
 /** Logo + "CouchSubs" (ana ekranın üst satırı). */
 @Composable
 fun Brand() {
-    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "CouchSubs" }, verticalAlignment = Alignment.CenterVertically,
+    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "PS5 Altyazı" }, verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {
         LogoMark(24.dp)
-        Text("CouchSubs", style = Tokens.Type.headline.copy(fontWeight = FontWeight.Bold), color = Tokens.Color.text)
+        Text("PS5 Altyazı", style = Tokens.Type.headline.copy(fontWeight = FontWeight.Bold), color = Tokens.Color.text)
     }
 }

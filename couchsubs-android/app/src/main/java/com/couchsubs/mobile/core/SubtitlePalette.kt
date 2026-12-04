@@ -13,7 +13,7 @@ object SubtitlePalette {
     data class Swatch(val name: String, val hex: String?)
 
     val backgrounds = listOf(
-        Swatch("Black", "#101014"), Swatch("Navy", "#0E1A30"), Swatch("Dark Gray", "#2B2D33"), Swatch("Brown", "#2A1F14"),
+        Swatch("Black", "#000000"), Swatch("Navy", "#0E1A30"), Swatch("Dark Gray", "#2B2D33"), Swatch("Brown", "#2A1F14"),
         Swatch("White", "#FFFFFF"), Swatch("Cream", "#F3EEE4"), Swatch("No Background", null),
     )
     val texts = listOf(
@@ -23,10 +23,24 @@ object SubtitlePalette {
     val names = listOf(
         Swatch("Amber", "#F5B83D"), Swatch("Turquoise", "#4FD1C5"), Swatch("Pink", "#FF8FAB"), Swatch("Purple", "#B794F6"),
         Swatch("Green", "#68D391"), Swatch("Orange", "#F6874F"), Swatch("Red", "#F56565"), Swatch("Blue", "#63B3ED"),
+        Swatch("Rose", "#F7A8C4"),
+        Swatch("Hot Pink", "#E96A94"),
+        Swatch("Orchid", "#D96BB5"),
+        Swatch("Lavender", "#C58AF0"),
+        Swatch("Coral", "#FF8A80"),
+        Swatch("Sky", "#6FB7D9"),
+        Swatch("Royal Blue", "#5C7CFA"),
+        Swatch("Steel", "#3B82A8"),
+        Swatch("Teal", "#2F9E9A"),
+        Swatch("Mint", "#7FD38C"),
+        Swatch("Lime", "#A8E063"),
+        Swatch("Gold", "#F2D16B"),
+        Swatch("Peach", "#FFB78A"),
+        Swatch("Silver", "#B4B9C2"),
     )
 
     /** Koyuluk: Açık / Orta / Koyu (Koyu tam örter, İngilizce altyazı görünmez). */
-    val darkness = listOf(45, 75, 100)
+    val darkness = listOf(70, 80, 90)
 
     /** Kaydırıcıdaki değer (16–50 px) ile TV'nin yazı boyu (16–90) arasında doğrusal eşleme; eski büyük boylar kaybolmaz. */
     fun display(fontSize: Int): Int = (16 + (fontSize.coerceIn(16, 90) - 16) * 34.0 / 74).roundToInt()

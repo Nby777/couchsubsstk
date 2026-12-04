@@ -416,7 +416,7 @@
     <string name="settings_passcode_field">4 hane</string>
     <string name="settings_passcode_note">Yalnız ikinci hesabın PS5\'te giriş şifresi varsa gerekir. PS5 isteyince PS5 Altyazı girer; şifre telefonda şifreli saklanır.</string>
     <string name="settings_about">Hakkında</string>
-    <string name="settings_copyright">© 2026 Enmera · AGPL-3.0</string>
+    <string name="settings_copyright">© 2026 Enmera · AGPL-3.0 · Değiştiren: ST Studio</string>
     <string name="about_body">PS5 Altyazı ücretsiz ve açık kaynaklıdır (AGPL-3.0). Remote Play için chiaki-ng (AGPL-3.0) kullanılır.</string>
     <string name="about_source">Kaynak kodu</string>
     <string name="share_logs">Günlükleri paylaş</string>
@@ -581,7 +581,7 @@
     <string name="history_copied">Kopyalandı</string>
     <string name="history_copy">Kopyala</string>
     <string name="developer_label">Geliştirici</string>
-    <string name="developer_a11y">Geliştirici: Enmera</string>
+    <string name="developer_a11y">Geliştirici: ST Studio</string>
     <string name="history_clear">Temizle</string>
     <string name="history_clear_title">Geçmiş temizlensin mi?</string>
     <string name="history_clear_body">Kaydedilen bütün satırlar bu telefondan silinir.</string>
@@ -1026,4 +1026,18 @@
     <string name="ss_other_engine">Diğer Motor</string>
     <string name="ss_other_engine_note">Kendi anahtarınızla OpenAI, Claude ya da DeepSeek.</string>
     <string name="ss_placement_note">TV\'de ve OBS\'te Türkçe satırın İngilizce altyazıya göre yeri.</string>
+    <string name="set_color_rose">Gül Pembesi</string>
+    <string name="set_color_hot_pink">Canlı Pembe</string>
+    <string name="set_color_orchid">Orkide</string>
+    <string name="set_color_lavender">Lavanta</string>
+    <string name="set_color_coral">Mercan</string>
+    <string name="set_color_sky">Gök Mavisi</string>
+    <string name="set_color_royal_blue">Kraliyet Mavisi</string>
+    <string name="set_color_steel">Çelik Mavisi</string>
+    <string name="set_color_teal">Petrol Yeşili</string>
+    <string name="set_color_mint">Nane</string>
+    <string name="set_color_lime">Limon Yeşili</string>
+    <string name="set_color_gold">Altın</string>
+    <string name="set_color_peach">Şeftali</string>
+    <string name="set_color_silver">Gümüş</string>
 </resources>

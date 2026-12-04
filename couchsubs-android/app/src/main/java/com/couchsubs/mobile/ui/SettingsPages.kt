@@ -375,7 +375,7 @@ private fun LookTiles() {
             else stringResource(R.string.ss_darkness_note)
         SettingUnit(stringResource(R.string.ss_darkness), darknessNote) {
             val level = SubtitlePalette.darknessLevel(style.background)
-            Segmented(listOf(stringResource(R.string.ss_low), stringResource(R.string.set_darkness_medium), stringResource(R.string.ss_full)),
+            Segmented(listOf("%70", "%80", "%90"),
                 level?.let { SubtitlePalette.darkness.indexOf(it) } ?: -1) { index ->
                 if (style.background == 0) return@Segmented
                 look.change { tvBackground = SubtitlePalette.darkness[index] }
@@ -628,6 +628,20 @@ private fun swatchName(name: String): String = stringResource(when (name) {
     "Green" -> R.string.set_color_green
     "Orange" -> R.string.set_color_orange
     "Red" -> R.string.set_color_red
+    "Rose" -> R.string.set_color_rose
+    "Hot Pink" -> R.string.set_color_hot_pink
+    "Orchid" -> R.string.set_color_orchid
+    "Lavender" -> R.string.set_color_lavender
+    "Coral" -> R.string.set_color_coral
+    "Sky" -> R.string.set_color_sky
+    "Royal Blue" -> R.string.set_color_royal_blue
+    "Steel" -> R.string.set_color_steel
+    "Teal" -> R.string.set_color_teal
+    "Mint" -> R.string.set_color_mint
+    "Lime" -> R.string.set_color_lime
+    "Gold" -> R.string.set_color_gold
+    "Peach" -> R.string.set_color_peach
+    "Silver" -> R.string.set_color_silver
     else -> R.string.set_color_blue
 })
 
