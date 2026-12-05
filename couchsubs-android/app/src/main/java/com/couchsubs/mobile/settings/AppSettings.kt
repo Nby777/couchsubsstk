@@ -269,7 +269,7 @@ class AppSettings(context: Context) : AreaStore {
 
     /** Ortak havuz: varsayılan açık (masaüstüyle aynı), ayarlardan kapatılır. */
     var sharePool: Boolean
-        get() = prefs.getBoolean("sharePool", true)
+        get() = prefs.getBoolean("sharePool", false)
         set(value) = prefs.edit().putBoolean("sharePool", value).apply()
 
     /** Oynanan oyun paketle tanınmazsa çeviri başladıktan iki dakika sonra bir kez sorulur (bkz. GameSense). */
@@ -826,7 +826,7 @@ class AppSettings(context: Context) : AreaStore {
             "characterColors", "nameOnly", "hdmiInput", "speakerColors")
 
         /** Oyunun dili seçenekleri (Mac/iPhone LanguageCard ile aynı sıra). */
-        val GAME_LANGUAGES = listOf("en", "ja", "de", "fr", "es")
+        val GAME_LANGUAGES = listOf("tr", "en", "ja", "fr", "es", "zh", "de")
 
         /** Yüzde ölçekle yazı boyu (yuvarlanır). */
         fun scaledFontSize(base: Int, percent: Int): Int =
@@ -911,7 +911,7 @@ class AppSettings(context: Context) : AreaStore {
 
     /** Profil › Kullanım verisi: hata ve kullanım istatistikleri (Firebase, Meta olay adları). Varsayılan açık. */
     var usageData: Boolean
-        get() = prefs.getBoolean("usageData", true)
+        get() = prefs.getBoolean("usageData", false)
         set(value) = prefs.edit().putBoolean("usageData", value).apply()
 
     /** Tanıtım (3 sayfa) ve ana ekran turu (4 adım) bir kez gösterilir. */

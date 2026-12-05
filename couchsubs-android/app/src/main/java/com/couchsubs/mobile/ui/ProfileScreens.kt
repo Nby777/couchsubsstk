@@ -112,7 +112,6 @@ fun SettingsScreen(onBack: (() -> Unit)?, actions: SettingsActions, initialPage:
             modifier = Modifier.padding(top = Tokens.Space.inline)) {
             LogoMark(28.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Tokens.Space.micro)) {
-                Text("CouchSubs", style = Tokens.Type.headline, color = Tokens.Color.text)
                 Text("${BuildConfig.VERSION_NAME} · " + stringResource(R.string.settings_copyright), style = Tokens.Type.small, color = Tokens.Color.secondary)
                 Text(stringResource(R.string.perde_free_no_account), style = Tokens.Type.small, color = Tokens.Color.tertiary)
             }

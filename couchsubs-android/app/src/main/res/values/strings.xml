@@ -381,7 +381,7 @@
     <string name="subtitle_waiting">Bağlanıyor</string>
     <string name="subtitle_screen_note">Oynarken telefonun ekranını açık tutun; ekran kapanınca çeviri durur. Şarja takılı olsun.</string>
     <string name="subtitle_screen_gesture_hint">Altyazıyı parmağınızla yukarı ya da aşağı taşıyın; yazı boyunu iki parmakla değiştirin.</string>
-    <string name="packs_auto">Oyun açılınca paket kendiliğinden seçilir. Pakette olmayan satır seçtiğin motorla çevrilir. Paketler ücretsiz; yenileri ve düzeltmeler kendiliğinden iner.</string>
+    <string name="packs_auto">Kendi çeviri dosyalarını (JSON, TXT ya da iki dilli SRT) paket olarak ekle. Oyun açılınca paket kendiliğinden seçilir; pakette olmayan satırlar seçtiğin motorla çevrilir.</string>
     <string name="packs_now">şimdi</string>
     <string name="packs_off">kapalı</string>
     <string name="packs_next">Yeni oyunlar yolda</string>
@@ -891,7 +891,7 @@
     <string name="perde_pair_ps5">PS5\'i eşle</string>
     <string name="perde_choose_xbox">Xbox\'ınızı seçin</string>
     <string name="perde_almost_ready">Neredeyse hazır</string>
-    <string name="perde_preview_line">Siz oynarken altyazılar burada görünecek.</string>
+    <string name="perde_preview_line">Altyazılar oyunun üstünde böyle görünür.</string>
     <string name="perde_installed_packs">Kurulu paketler</string>
     <string name="perde_installed">Kurulu</string>
     <string name="perde_now_playing">Oynanıyor</string>

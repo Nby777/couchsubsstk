@@ -239,13 +239,15 @@ private fun TranslationPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsA
         SettingUnit(stringResource(R.string.ss_game_language),
             stringResource(if (engine != EngineChoice.FREE) R.string.set_language_note else R.string.ss_translated_into)) {
             val languages = AppSettings.GAME_LANGUAGES
-            Segmented(languages.map { code -> stringResource(when (code) {
-                "ja" -> R.string.set_lang_ja
-                "de" -> R.string.set_lang_de
-                "fr" -> R.string.set_lang_fr
-                "es" -> R.string.set_lang_es
-                else -> R.string.set_lang_en
-            }) }, languages.indexOf(language)) { index ->
+            Segmented(languages.map { code -> when (code) {
+                "tr" -> "TR"
+                "ja" -> "JP"
+                "zh" -> "ZH"
+                "de" -> "DE"
+                "fr" -> "FR"
+                "es" -> "SP"
+                else -> "ING"
+            } }, languages.indexOf(language)) { index ->
                 language = languages[index]; settings.sourceLanguage = language
             }
         }
@@ -1078,8 +1080,8 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     // Gizlilik: ortak havuz ve kullanım verisi (eski Oyun Paketleri sayfasındaydı).
     Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
         SectionTitle(stringResource(R.string.ss_privacy))
-        SwitchRow(stringResource(R.string.set_pool), stringResource(R.string.set_pool_note), pool) { pool = it; settings.sharePool = it }
-        SwitchRow(stringResource(R.string.set_usage), stringResource(R.string.profile_usage_note), usage) { usage = it; Services.setUsageData(it) }
+        if (false) SwitchRow(stringResource(R.string.set_pool), stringResource(R.string.set_pool_note), pool) { pool = it; settings.sharePool = it }
+        if (false) SwitchRow(stringResource(R.string.set_usage), stringResource(R.string.profile_usage_note), usage) { usage = it; Services.setUsageData(it) }
         SettingsLinkRow(stringResource(R.string.ss_data_privacy), stringResource(R.string.ss_data_privacy_note)) {
             open(context, context.getString(R.string.url_privacy))
         }

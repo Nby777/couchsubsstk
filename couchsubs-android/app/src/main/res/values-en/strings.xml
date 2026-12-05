@@ -882,7 +882,7 @@
     <string name="perde_pair_ps5">Pair the PS5</string>
     <string name="perde_choose_xbox">Choose your Xbox</string>
     <string name="perde_almost_ready">Almost ready</string>
-    <string name="perde_preview_line">Subtitles will appear here while you play.</string>
+    <string name="perde_preview_line">Subtitles appear over your game like this.</string>
     <string name="perde_installed_packs">Installed packs</string>
     <string name="perde_installed">Installed</string>
     <string name="perde_now_playing">Now playing</string>

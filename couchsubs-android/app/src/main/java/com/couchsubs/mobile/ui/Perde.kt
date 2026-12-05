@@ -551,61 +551,30 @@ fun PerdePreview(
 }
 
 /**
- * Görüntü gelmeden önceki sahne (iPhone DSPerdeScene): özgün, soyut sinematik manzara (telifli görsel yok, tamamıyla
- * çizim). Alacakaranlık göğü, ufukta batan güneş ve göğe vuran ışık hüzmeleri, katman katman tepeler, ufka koşan yol ve
- * ince amber ufuk çizgisi. Durağan (hareket kapısına yük getirmez).
+ * Görüntü gelmeden önceki sahne: koyu lacivert zemin, ortada turkuaz parıltılı küçük bir TV çerçevesi ve iki satırlık
+ * altyazı çizgisi. Tamamen çizimdir, durağandır.
  */
 @Composable
 fun PerdeScene() {
-    val amber = Tokens.Color.accent
+    val accent = Tokens.Color.accent
     Canvas(Modifier.fillMaxSize().clipToBounds()) {
         val w = size.width
         val h = size.height
-        val horizon = h * 0.6f
-        val sunX = w * 0.66f
-        // Gök: üstte gece mavisi, ufka doğru kızıl-amber.
-        drawRect(Brush.verticalGradient(0f to Color(0xFF11141F), 0.36f to Color(0xFF302630), 0.52f to Color(0xFF9E543B),
-            0.62f to Color(0xFFEF9C4A), 1f to Color(0xFFEF9C4A)))
-        // Işık hüzmeleri: güneşten göğe yelpaze.
-        val beams = Path()
-        for ((from, to) in listOf(-0.8f to -0.66f, -0.44f to -0.33f, -0.1f to 0f, 0.2f to 0.28f, 0.52f to 0.66f)) {
-            beams.moveTo(sunX, horizon)
-            beams.lineTo(sunX + w * from, 0f)
-            beams.lineTo(sunX + w * to, 0f)
-            beams.close()
-        }
-        drawPath(beams, Brush.verticalGradient(listOf(Color.Transparent, Color(0xFFFFD999).copy(alpha = 0.2f)), startY = 0f, endY = horizon))
-        // Güneş ve hâlesi.
-        drawRect(Brush.radialGradient(0f to Color(0xFFFFC778).copy(alpha = 0.8f), 0.5f to Color(0xFFF28040).copy(alpha = 0.22f),
-            1f to Color.Transparent, center = Offset(sunX, horizon), radius = max(w, h) * 0.42f))
-        drawCircle(Color(0xFFFFE6B8), radius = h * 0.08f, center = Offset(sunX, horizon))
-        // Uzak ve yakın tepeler (güneşin altını örter).
-        fun ridge(base: Float, amplitude: Float, phase: Float, waves: Float): Path = Path().apply {
-            moveTo(0f, h)
-            for (index in 0..48) {
-                val t = index / 48f
-                val wave = 0.6f * sin(t * PI.toFloat() * waves + phase) + 0.4f * sin(t * PI.toFloat() * waves * 2.7f + phase * 1.7f)
-                lineTo(w * t, base - amplitude * wave - amplitude * 0.3f)
-            }
-            lineTo(w, h)
-            close()
-        }
-        drawPath(ridge(horizon, h * 0.07f, 0.2f, 2.3f), Color(0xFF3B2730).copy(alpha = 0.92f))
-        drawPath(ridge(horizon + h * 0.035f, h * 0.05f, 1.4f, 3.1f), Color(0xFF1F171E))
-        val ground = horizon + h * 0.05f
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF1F171E), Color(0xFF09090B)), startY = ground, endY = h), Offset(0f, ground),
-            Size(w, h - ground))
-        // Ufka koşan yol (perspektif) ve ince amber ufuk çizgisi.
-        val road = Path().apply {
-            moveTo(sunX - 1.5f, ground)
-            lineTo(sunX + 1.5f, ground)
-            lineTo(sunX + w * 0.2f, h)
-            lineTo(sunX - w * 0.34f, h)
-            close()
-        }
-        drawPath(road, Brush.verticalGradient(listOf(amber.copy(alpha = 0.3f), amber.copy(alpha = 0.04f)), startY = ground, endY = h))
-        drawRect(Brush.horizontalGradient(listOf(Color.Transparent, amber.copy(alpha = 0.75f), Color.Transparent)), Offset(0f, ground),
-            Size(w, 1.dp.toPx()))
+        drawRect(Brush.verticalGradient(0f to Color(0xFF141B2A), 1f to Color(0xFF0B0D11)))
+        drawRect(Brush.radialGradient(0f to accent.copy(alpha = 0.22f), 1f to Color.Transparent,
+            center = Offset(w * 0.5f, h * 0.4f), radius = max(w, h) * 0.55f))
+        val frameW = w * 0.46f
+        val frameH = h * 0.36f
+        val left = (w - frameW) / 2f
+        val top = h * 0.12f
+        drawRoundRect(accent.copy(alpha = 0.6f), topLeft = Offset(left, top), size = androidx.compose.ui.geometry.Size(frameW, frameH),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(h * 0.04f), style = Stroke(width = h * 0.012f))
+        drawRoundRect(accent.copy(alpha = 0.35f), topLeft = Offset(w * 0.44f, top + frameH + h * 0.02f),
+            size = androidx.compose.ui.geometry.Size(w * 0.12f, h * 0.012f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(h * 0.006f))
+        drawRoundRect(accent.copy(alpha = 0.5f), topLeft = Offset(left + frameW * 0.14f, top + frameH * 0.32f),
+            size = androidx.compose.ui.geometry.Size(frameW * 0.72f, h * 0.022f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(h * 0.011f))
+        drawRoundRect(accent.copy(alpha = 0.5f), topLeft = Offset(left + frameW * 0.26f, top + frameH * 0.58f),
+            size = androidx.compose.ui.geometry.Size(frameW * 0.48f, h * 0.022f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(h * 0.011f))
     }
 }
 

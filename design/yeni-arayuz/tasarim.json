@@ -57,27 +57,27 @@
       "dark": "#8A90A0"
     },
     "amber": {
-      "light": "#38B2A6",
+      "light": "#1C1C1E",
       "dark": "#4FD1C5"
     },
     "amberHover": {
-      "light": "#5CC9BE",
+      "light": "#3A3A3F",
       "dark": "#7FE0D6"
     },
     "amberLine": {
-      "light": "#2FA89C",
+      "light": "#1C1C1E",
       "dark": "#2FA89C"
     },
     "onAmber": {
-      "light": "#06201E",
+      "light": "#FFFFFF",
       "dark": "#06201E"
     },
     "amberText": {
-      "light": "#0F6F66",
+      "light": "#1C1C1E",
       "dark": "#4FD1C5"
     },
     "amberSoft": {
-      "light": "#4FD1C52E",
+      "light": "#1C1C1E1A",
       "dark": "#4FD1C524"
     },
     "switchOff": {
@@ -121,7 +121,7 @@
       "dark": "#FF5A5A"
     },
     "stopFill": {
-      "light": "#0E7C75",
+      "light": "#1C1C1E",
       "dark": "#0E7C75"
     },
     "onStop": {
@@ -177,11 +177,11 @@
       "dark": "#FFFFFF0B"
     },
     "amberGlow": {
-      "light": "#4FD1C566",
+      "light": "#0000002E",
       "dark": "#4FD1C557"
     },
     "amberRing": {
-      "light": "#2FA89C8C",
+      "light": "#1C1C1E80",
       "dark": "#4FD1C56B"
     },
     "info": {
