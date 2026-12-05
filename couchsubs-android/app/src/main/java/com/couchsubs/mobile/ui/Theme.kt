@@ -582,7 +582,7 @@ private fun ButtonLabel(text: String, color: Color, style: TextStyle) {
     val large = LocalDensity.current.fontScale >= 1.3f
     var scale by remember(text) { mutableFloatStateOf(1f) }
     Text(text, style = style.copy(fontSize = style.fontSize * scale), color = color, textAlign = TextAlign.Center,
-        maxLines = if (large) 3 else 1, softWrap = large, overflow = if (large) TextOverflow.Ellipsis else TextOverflow.Clip,
+        maxLines = if (large) 3 else 2, softWrap = true, overflow = TextOverflow.Ellipsis,
         onTextLayout = { if (!large && it.didOverflowWidth && scale > 0.8f) scale = (scale - 0.05f).coerceAtLeast(0.8f) })
 }
 

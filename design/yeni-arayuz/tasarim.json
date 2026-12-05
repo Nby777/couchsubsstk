@@ -121,8 +121,8 @@
       "dark": "#FF5A5A"
     },
     "stopFill": {
-      "light": "#C8442A",
-      "dark": "#D9542F"
+      "light": "#0E7C75",
+      "dark": "#0E7C75"
     },
     "onStop": {
       "light": "#FFFFFF",

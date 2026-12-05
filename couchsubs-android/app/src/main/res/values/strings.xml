@@ -2,16 +2,16 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- Mobil metinler "sen" diliyle (TASARIM-MOBIL.md örnekleri). İngilizcesi values-en/strings.xml'de; yeni metin ikisine birden eklenir. -->
 <resources>
-    <string name="ss_screen">Screen</string>
-    <string name="set_dim_on_start">Dim Screen on Start</string>
-<string name="set_dim_on_start_note">Automatically dim the screen when the app starts</string>
-    <string name="settings_corners_note">Customize the screen corners</string>
-<string name="settings_corners_round">Rounded Corners</string>
-<string name="settings_corners_square">Square Corners</string>
+    <string name="ss_screen">Ekran</string>
+    <string name="set_dim_on_start">Başlarken ekranı karart</string>
+<string name="set_dim_on_start_note">Uygulama açılınca ekranı otomatik karart</string>
+    <string name="settings_corners_note">Ekran köşelerini özelleştir</string>
+<string name="settings_corners_round">Yuvarlak köşeler</string>
+<string name="settings_corners_square">Köşeli</string>
     <string name="app_name">My Application</string>
-    <string name="dim_screen">Dim Screen</string>
-    <string name="dim_screen_hint">Adjust screen dimming level</string>
-    <string name="settings_corners">Corner Settings</string>
+    <string name="dim_screen">Ekranı karart</string>
+    <string name="dim_screen_hint">Ekran karartma düzeyini ayarla</string>
+    <string name="settings_corners">Köşe ayarları</string>
     <string name="channel_translation">Altyazı çevirisi</string>
     <string name="notification_title">PS5 Altyazı çeviriyor</string>
     <string name="notification_text">Altyazılar okunup Türkçeye çevriliyor; ekran kilitliyken de sürer</string>
@@ -799,7 +799,7 @@
     <string name="set_color_cream">Krem</string>
     <string name="set_color_no_background">Zeminsiz</string>
     <string name="set_color_light_blue">Açık Mavi</string>
-    <string name="set_color_amber">Amber</string>
+    <string name="set_color_amber">Kehribar</string>
     <string name="set_color_turquoise">Turkuaz</string>
     <string name="set_color_pink">Pembe</string>
     <string name="set_color_purple">Mor</string>
