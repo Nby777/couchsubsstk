@@ -1189,6 +1189,7 @@ final class PhoneModel: ObservableObject {
                     elapsed = 0
                     lastMB = SessionHealth.footprintMB()
                     self.writeHealth()
+                    self.writeMemoryBreakdown()
                     continue
                 }
                 let memory = SessionHealth.footprintMB()
@@ -1241,6 +1242,22 @@ final class PhoneModel: ObservableObject {
         var mark = SessionHealth.loadMark(defaults) ?? SessionHealth.Mark(startedAt: startedAt)
         mark.lastLine = text
         SessionHealth.saveMark(mark, defaults)
+    }
+
+    /// Sağlık satırının yanında bellek dökümü (CS-U6WG2E: PS5 1080p GTA 6'da bellek 1,5-2 saatte 2 GB'a birikiyor,
+    /// bellek koruması düşüremiyor): malloc, grafik/medya/sinir defterleri, IOSurface, en büyük bölgeler, çözücü/okuma/PiP
+    /// kuyrukları (`MemoryBreakdown`). Bölgeler gezildiği için ölçüm arka planda; davranış değişmez.
+    private func writeMemoryBreakdown() {
+        let decodes = session?.pendingDecodes
+        let reads = ReadQueue.shared.backlogText
+        let pip = backgroundPiP && BackgroundPiP.isSupported ? BackgroundPiP.shared.memoryState : nil
+        Task.detached(priority: .utility) {
+            var dump = MemoryBreakdown.measure()
+            dump.decodePending = decodes
+            dump.readQueue = reads
+            dump.pip = pip
+            RemotePlayLog.write("Sağlık: \(dump.line)")
+        }
     }
 
     private func markBackground(_ background: Bool) {

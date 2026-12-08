@@ -20,11 +20,14 @@ protocol StreamControlling: AnyObject {
     func setPlayAudio(_ enabled: Bool)
     /// PS5: bağlanırken son adım; "Bağlanıyor…" 30 sn'yi geçince nedeni söylenir (Xbox ve deneme modunda yok).
     var connectStep: ConnectStep? { get }
+    /// Görüntü çözücü kuyruğunda bekleyen kare (bellek dökümü, CS-U6WG2E); çözücüsü olmayan oturumda nil.
+    var pendingDecodes: Int? { get }
 }
 
 extension StreamControlling {
     func setPlayAudio(_ enabled: Bool) {}
     var connectStep: ConnectStep? { nil }
+    var pendingDecodes: Int? { nil }
 }
 
 /// TV uygulamasını açık tutan görevli (gerçekte `TVKeeper`).
@@ -34,7 +37,9 @@ protocol KeeperControlling: AnyObject {
     func reconnect()
 }
 
-extension StreamSession: StreamControlling {}
+extension StreamSession: StreamControlling {
+    var pendingDecodes: Int? { decodeBacklog }
+}
 /// Bu cihazın ev ağı adresini izleyen görevli (gerçekte `SenderAddressWatcher`).
 protocol AddressWatching: AnyObject { func stop() }
 extension SenderAddressWatcher: AddressWatching {}

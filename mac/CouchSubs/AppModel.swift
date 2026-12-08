@@ -218,12 +218,15 @@ protocol StreamControlling: AnyObject {
     /// Karelerin kopyalanma sıklığı (`FrameCadence`; Windows IStreamSession.UseCadence ile aynı): oturum kareyi kendi
     /// belleğimize kopyalamadan önce sorar. Vermeyen oturum kendi hızında gönderir.
     func useCadence(_ cadence: FrameCadence)
+    /// Görüntü çözücü kuyruğunda bekleyen kare (bellek dökümü, CS-U6WG2E); çözücüsü olmayan oturumda nil.
+    var pendingDecodes: Int? { get }
 }
 
 extension StreamControlling {
     func setPlayAudio(_ enabled: Bool) {}
     var connectStep: ConnectStep? { nil }
     func useCadence(_ cadence: FrameCadence) {}
+    var pendingDecodes: Int? { nil }
 }
 
 /// TV uygulamasını açık tutan görevli (gerçekte `TVKeeper`).
@@ -239,7 +242,9 @@ extension KeeperControlling {
     func reopenApp() { reconnect() }
 }
 
-extension StreamSession: StreamControlling {}
+extension StreamSession: StreamControlling {
+    var pendingDecodes: Int? { decodeBacklog }
+}
 /// Bu cihazın ev ağı adresini izleyen görevli (gerçekte `SenderAddressWatcher`).
 protocol AddressWatching: AnyObject { func stop() }
 extension SenderAddressWatcher: AddressWatching {}
@@ -917,6 +922,8 @@ final class AppModel: ObservableObject {
     /// "TV uygulaması bekleniyor"a döner (iPhone, Windows ve Android ile aynı).
     @Published private(set) var tvReconnecting = false
     private var tvReconnectTask: Task<Void, Never>?
+    /// Çeviri sürerken on dakikada bir bellek dökümü (`MemoryBreakdown`, iPhone ile aynı satır; CS-U6WG2E).
+    private var memoryDumpTask: Task<Void, Never>?
     @Published var lastSource = ""
     @Published var lastTranslation = ""
     /// Görüntü bir dakikadır geliyor ama bu çeviride tek altyazı satırı gösterilmedi: "oyunun kendi altyazısını açın"
@@ -2786,6 +2793,7 @@ final class AppModel: ObservableObject {
             Task { @MainActor in self?.senderAddressChanged(old: old, new: new) }
         }
         keepAwake()
+        startMemoryDump()
         server.pairing.setSession(true)
         isRunning = true
         if !settings.usageNoticeSeen { settings.usageNoticeSeen = true }
@@ -3913,6 +3921,26 @@ final class AppModel: ObservableObject {
 
     /// Çeviriyi durdurur. `closingTVApp`: kullanıcı durdurdu, TV uygulaması da kapanır (#268); ayar değişikliği gibi
     /// iç yeniden başlatmalarda `false` verilir, TV açık kalır ve ardından gelen `start()` aynı bağlantıyı kullanır.
+    /// Uzun oturumda belleğin nereye gittiği (iPhone'da 1,5-2 saatte 2 GB birikim, CS-U6WG2E; Mac aynı çekirdeği kullanır):
+    /// on dakikada bir remoteplay.log'a "Sağlık: bellek dökümü: …". Ölçüm arka planda; davranış değişmez.
+    private func startMemoryDump() {
+        memoryDumpTask?.cancel()
+        memoryDumpTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(SessionHealth.interval))
+                guard !Task.isCancelled, let self else { return }
+                let decodes = self.session?.pendingDecodes
+                let reads = ReadQueue.shared.backlogText
+                await Task.detached(priority: .utility) {
+                    var dump = MemoryBreakdown.measure()
+                    dump.decodePending = decodes
+                    dump.readQueue = reads
+                    RemotePlayLog.write("Sağlık: \(dump.line)")
+                }.value
+            }
+        }
+    }
+
     func stop(closingTVApp: Bool = true) {
         if let usageSession {
             usage.record(.sessionStop(seconds: Int(Date().timeIntervalSince(usageSession.started)), lines: usageSession.lines,
@@ -3960,6 +3988,8 @@ final class AppModel: ObservableObject {
         addressWatcher = nil
         if let sleepActivity { ProcessInfo.processInfo.endActivity(sleepActivity) }
         sleepActivity = nil
+        memoryDumpTask?.cancel()
+        memoryDumpTask = nil
         server.pairing.setSession(false)
         tvPairingRequest = nil
         isRunning = false

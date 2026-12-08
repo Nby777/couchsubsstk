@@ -726,6 +726,12 @@ public final class StreamSession: @unchecked Sendable {
     /// autorelease eder, kuyruk hiç boşalmadan döndüğünde havuz boşaltılmayabiliyordu.
     private let decodeQueue = DispatchQueue(label: "couchsubs.decode", autoreleaseFrequency: .workItem)
     private var decoder = H264FrameDecoder()
+    /// Çözme kuyruğuna verilip henüz bitmemiş kare (bellek dökümü, CS-U6WG2E): kuyruk sınırsız; çözücü gelen kareye
+    /// yetişemezse her kare örneğiyle birlikte birikir.
+    private let backlogLock = NSLock()
+    private var backlog = 0
+    /// Görüntü çözücü kuyruğunda bekleyen (ve süren) kare sayısı.
+    public var decodeBacklog: Int { backlogLock.withLock { backlog } }
     private var throttle = FrameThrottle(minInterval: 1.0 / 20)
     private var policy = ReconnectPolicy()
     /// Dinlenmedeki PS5 yalnız çeviri başlarken uyandırılır (yalnız `queue`).
@@ -1122,8 +1128,10 @@ public final class StreamSession: @unchecked Sendable {
     /// Her kare çözülür (sonraki kareler öncekilere dayanır); görüntü saniyede en çok 20 kez üretilir.
     /// Okuma meşgulken gelen kareler zaten atlanır; sık kare, altyazının erken ve eksiksiz yakalanmasını sağlar.
     fileprivate func ingest(_ sample: Data) {
+        backlogLock.withLock { backlog += 1 }
         decodeQueue.async { [weak self] in
             guard let self else { return }
+            defer { self.backlogLock.withLock { self.backlog -= 1 } }
             let wanted = self.throttle.shouldPass()
             if let image = self.decoder.decode(annexB: sample, makeImage: wanted), wanted {
                 self.watch { $0.picture() }
