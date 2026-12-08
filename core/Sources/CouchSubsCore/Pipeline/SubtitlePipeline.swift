@@ -45,6 +45,9 @@ public final class SubtitlePipeline {
     public static let cleanWaitMs = 300
     /// Çevrilen satırın daha iyi olmayan yeniden okuması bu süre içinde yeni satır sayılmaz.
     public static let rereadWithinMs = 4000
+    /// Aynı yerde bu süre içinde gelen bozuk okunuş (`Rereads.isMisreadVariant`) az önce çevrilen satırın okunuşudur
+    /// (Windows: MisreadVariantMs, Android: MISREAD_VARIANT_MS).
+    public static let misreadVariantMs = 2000
 
     /// Bekletilen okuma: kaynak, yer, bekletilmeye başlandığı an, en çok bekleme, puanı, ilk okunduğu kare.
     private struct Held {
@@ -701,10 +704,14 @@ public final class SubtitlePipeline {
                     action = .none
                     lineLeft()
                     if time - waiting.since >= wait { flushHeld() }
-                } else if Rereads.isRereadOf(source, waiting.source) || Rereads.isRereadOf(waiting.source, source),
+                } else if Rereads.isRereadOf(source, waiting.source) || Rereads.isRereadOf(waiting.source, source)
+                            || (time - waiting.since < Self.misreadVariantMs && Self.sameSpot(box, waiting.box)
+                                && Rereads.isMisreadVariant(source, waiting.source)),
                           time - waiting.since < wait {
-                    // Aynı satırın başka bir okuması: daha iyisi tutulur, süre baştan başlamaz.
-                    if Rereads.score(source) > waiting.score {
+                    // Aynı satırın başka bir okuması: daha iyisi tutulur, süre baştan başlamaz. Bozuk okunuşlardan bilinen
+                    // sözcüğü çok olan iyidir (`Rereads.readsBetter`).
+                    let variant = Rereads.isMisreadVariant(source, waiting.source)
+                    if variant ? Rereads.readsBetter(source, than: waiting.source) : Rereads.score(source) > waiting.score {
                         let merged = Rereads.keepMissingLines(source, older: waiting.source)
                         held = Held(source: merged, box: box ?? waiting.box, since: waiting.since, wait: wait,
                                     score: Rereads.score(merged), read: waiting.read)
@@ -873,6 +880,14 @@ public final class SubtitlePipeline {
            Self.isPrefixedReread(source, of: sent.source) {
             lastSent = (sent.source, sent.score, now())
             log("yeniden-okuma: \(SubtitleLog.excerpt(source)) az önce çevrilen satırın başına işaret ya da bozuk ad okunmuş hali, yeniden çevrilmedi")
+            return
+        }
+        // Aynı yerde az önce çevrilen satırın bozuk okunuşu ("Come on, Come on." / "Conmion. Corns on"; GTA 5, CS-5EVH2Y):
+        // daha iyi değilse yeni satır değildir, Geçmiş bozuk varyantlarla dolmasın. Windows ve Android aynı.
+        if let sent = lastSent, sent.at > lastClearAt, now() - sent.at < Self.misreadVariantMs, Self.sameSpot(box, lastBox),
+           Rereads.isMisreadVariant(source, sent.source), !Rereads.readsBetter(source, than: sent.source), findPack(source) == nil {
+            lastSent = (sent.source, sent.score, now())
+            log("yeniden-okuma: \(SubtitleLog.excerpt(source)) az önce çevrilen satırın bozuk okunuşu, yeniden çevrilmedi")
             return
         }
         if packOnly || !holdReadings { lineLeft(); return enqueue(source, box: box) }
@@ -1163,7 +1178,13 @@ public final class SubtitlePipeline {
     /// Satır az önce gösterilenin uzamış ya da düzelmiş okuması mı (TV yerine koyar, üstüne yığmaz).
     private func revisesShown(_ source: String) -> Bool {
         guard let shown = lastPair?.source else { return false }
-        return TextMatch.isRevision(source, of: shown)
+        return TextMatch.isRevision(source, of: shown) || Rereads.isMisreadVariant(source, shown)
+    }
+
+    /// İki kutu aynı yerde mi (dikeyde örtüşüyor); yeri bilinmeyen okuma aynı yerde sayılır.
+    static func sameSpot(_ a: TextBox?, _ b: TextBox?) -> Bool {
+        guard let a, let b else { return true }
+        return a.top < b.bottom && b.top < a.bottom
     }
 
     /// Paket önce adlı satırla, bulunmazsa adsız cümleyle aranır (paket anahtarları çoğu zaman adsızdır).

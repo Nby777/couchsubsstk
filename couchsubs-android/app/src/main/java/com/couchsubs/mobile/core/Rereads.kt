@@ -88,6 +88,50 @@ object Rereads {
     }
 
     /** Okumanın her satırı az önce çevrilenin (aynı ya da yeniden okunmuş) bir satırı mı. */
+    /**
+     * Kısa süre içinde (SubtitlePipeline.MISREAD_VARIANT_MS) aynı yerde gelen iki okumadan biri bozuksa ve harfleri
+     * (boşluksuz, sadeleştirilmiş) en az %60 benziyorsa aynı satırın bozuk okunuşlarıdır: "Come on, Come on. Let's yo." /
+     * "Conmion. Corns on Lers gjo." (GTA 5, ML Kit, CS-5EVH2Y). Sözcükler o kadar bozuk ki [isRereadOf] tutmuyor, her
+     * okunuş ayrı çevrilip Geçmiş bozuk varyantlarla doluyordu. Bozuk sayılan okuma [looksMisread] ya da sözcüklerinin en
+     * az yarısı (en az iki) bilinen sözcük listesinde ([OcrLetters.knownWords]) olmayan okumadır. İki okunuşun harf sayısı
+     * birbirine yakın olmalı (kısası uzunun en az %75'i): kesilmiş ya da uzamış okuma ayrı satırdır. Olumsuzluk ya da sayı
+     * ekleyen okuma düzeltmedir, sayılmaz. Mac/iPhone ve Windows aynı.
+     */
+    fun isMisreadVariant(a: String, b: String): Boolean {
+        if (!looksMisread(a) && !looksMisread(b) && !garbled(a) && !garbled(b)) return false
+        if (TextMatch.addsMeaning(a, b) || TextMatch.addsMeaning(b, a)) return false
+        val x = TextMatch.normalize(a).replace(" ", "")
+        val y = TextMatch.normalize(b).replace(" ", "")
+        val shorter = minOf(x.length, y.length)
+        val longer = maxOf(x.length, y.length)
+        return shorter >= 8 && shorter * 4 >= longer * 3 && TextMatch.isSimilar(x, y, 0.6)
+    }
+
+    private fun garbled(text: String): Boolean {
+        val known = OcrLetters.knownWords
+        if (known.isEmpty()) return false
+        val words = letterWords(text)
+        val unknown = words.count { it !in known }
+        return unknown >= 2 && unknown * 2 >= words.size
+    }
+
+    /**
+     * Aynı satırın iki bozuk okunuşundan hangisi iyi: daha çok bilinen sözcük, eşitse [score]. Uzun çöp okuma ("Conmion.
+     * Corns on Lers gjo.") puanda kısa temiz okumayı geçebiliyor.
+     */
+    fun readsBetter(a: String, than: String): Boolean {
+        val x = knownWords(a)
+        val y = knownWords(than)
+        return if (x != y) x > y else score(a) > score(than)
+    }
+
+    private fun letterWords(text: String) = text.lowercase().split(Regex("[^a-z]+")).filter { it.length >= 2 }
+
+    fun knownWords(text: String) = letterWords(text).count { it in OcrLetters.knownWords }
+
+    /** İki kutu aynı yerde mi (dikeyde örtüşüyor); yeri bilinmeyen okuma aynı yerde sayılır. */
+    fun sameSpot(a: TextBox?, b: TextBox?): Boolean = a == null || b == null || (a.top < b.bottom && b.top < a.bottom)
+
     fun allLinesCovered(reading: String, previous: String): Boolean {
         val lines = reading.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
         return lines.isNotEmpty() && lines.all { covered(it, previous) }
