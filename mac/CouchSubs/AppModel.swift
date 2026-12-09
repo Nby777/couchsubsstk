@@ -787,6 +787,10 @@ final class AppModel: ObservableObject {
     private var runningTVAppVersion: String?
     /// Sürümünü bildiren son kayıtsız TV'nin adresi (aynı satır her bağlantıda yeniden yazılmasın).
     private var lastOtherTVReport: String?
+    /// Kayıtsız adreslerden bağlanan TV uygulamalarının izi (Android TV'nin yeni adresi; #1757).
+    private var androidTVFollow = AndroidTVFollow.Tracker()
+    /// Android TV yeni adrese mi geçmiş (testlerde ağa çıkılmaz).
+    var findMovedAndroidTV: @Sendable (LGTV, String) async -> (LGTV, TVIdentity.Match)? = { await AndroidTVFollow.find(saved: $0, reporter: $1) }
     /// LG geliştirici modunun kalan süresi (saat); CouchSubs uzattıktan sonra bilinir.
     @Published var devModeHoursLeft: Int?
     /// Son eşleşmede TV uygulaması açılamadı.
@@ -1931,6 +1935,8 @@ final class AppModel: ObservableObject {
                 SubtitleLog.write(SubtitleServer.otherTVReportLine(reporter: host, saved: tv?.host ?? "", version: version))
             }
             lastOtherTVReport = host
+            // Android TV yeni adres almış olabilir: aynı TV ise kayıt taşınır, bildirim yeniden işlenir (#1757).
+            followAndroidTV(from: host, version: version)
             return
         }
         if tv?.brand == .lg, lgRunningReported(version) { return }
@@ -3458,6 +3464,30 @@ final class AppModel: ObservableObject {
         }
         adoptMovedTV(moved, how: how)
         return .moved(moved)
+    }
+
+    /// Kayıtlı Android TV'nin adresi dışından TV uygulaması bağlandı (CS-SZ4Q7R: modem TV'ye .101 vermiş, eski .100'ü PS5
+    /// almıştı; kayıtlı adreste ADB reddedildiği için TV ağda hiç aranmıyordu). Son dakikalarda kayıtsız tek adresten
+    /// bağlantı geldiyse ve aynı Android TV olduğu doğrulanırsa kayıt o adrese taşınır, bekçi yeni adresle yeniden kurulur.
+    /// iPhone, Windows ve Android ile aynı kural (`AndroidTVFollow`).
+    func followAndroidTV(from host: String, version: String) {
+        let reporter = host.trimmingCharacters(in: .whitespaces)
+        guard AndroidTVFollow.worthChecking(saved: tv, reporter: reporter, recentOthers: androidTVFollow.note(reporter)),
+              androidTVFollow.due(reporter), let saved = tv else { return }
+        let find = findMovedAndroidTV
+        Task { [weak self] in
+            guard let (moved, how) = await find(saved, reporter), let self else { return }
+            // Arada kayıt değiştiyse (eşleşme kaldırıldı, başka TV seçildi) eski kayıt için taşınmaz.
+            guard self.tv == saved else { return }
+            let line = AndroidTVFollow.movedLine(from: saved.host, to: moved.host, how: how)
+            TVInstallLog.write(line)
+            SubtitleLog.write(line)
+            self.tvMoved(to: moved, logged: true)
+            self.keeper?.stop()
+            self.keeper = nil
+            if self.isRunning && self.settings.output.showsOnTV { self.startKeeper(refreshApp: false) }
+            self.tvAppReported(version, from: reporter)
+        }
     }
 
     /// Yeni adreste bulunan TV kaydedilir; çeviri sürüyorsa TV bekçisi yeni adresle yeniden kurulur.

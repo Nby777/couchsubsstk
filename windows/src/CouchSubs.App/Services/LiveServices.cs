@@ -231,6 +231,7 @@ public sealed class LiveServices : IAppServices
     public Task<bool> IsDevModeOnAsync(string host) => DevModeInstaller.IsDevModeOnAsync(host);
 
     public Task<bool> TvRespondsAsync(string host, TvBrand brand) => TvReach.RespondsAsync(host, brand);
+    public Task<(LgTv Tv, TvMatch How)?> FindMovedAndroidTvAsync(LgTv saved, string reporter) => AndroidTvFollow.FindAsync(saved, reporter);
 
     // LG kurulumunun adımları da tvinstall.log'a telefonlardaki satırlarla yazılır (LgInstallLog); önceden yalnız Samsung
     // ve Android TV kurulumu günlük tutuyordu.

@@ -101,7 +101,11 @@ object TvAppUpdate {
     fun reported(context: Context, version: String, host: String = "") {
         runningVersion = version
         val tv = Services.settings.installedTv ?: return
-        if (!concernsInstalled(tv, host, version) { line -> InstallLog(File(context.filesDir, "tvinstall.log")).write(line) }) return
+        if (!concernsInstalled(tv, host, version) { line -> InstallLog(File(context.filesDir, "tvinstall.log")).write(line) }) {
+            // Android TV yeni adres almış olabilir: aynı TV ise kayıt taşınır, bildirim yeniden işlenir (#1757).
+            AndroidTvFollow.reportedFromOther(context, host, version)
+            return
+        }
         if (tv.brand == TvBrand.LG && lgRunningReported(context, tv, version)) return
         val bundled = bundledVersion(context, tv.brand) ?: return
         state.value = decide(tv, version, bundled) ?: return
