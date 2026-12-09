@@ -290,6 +290,8 @@ final class PhoneModel: ObservableObject {
     private var memoryGuard = MemoryGuard()
     /// Isı değişimi gözlemcisi (ProcessInfo.thermalStateDidChangeNotification); çeviri sürerken var.
     private var thermalObserver: NSObjectProtocol?
+    /// Android TV bekçisi kablosuz hata ayıklamanın yeni portuyla açtı (#1757): kayıt güncellenir.
+    private var androidTVPortObserver: NSObjectProtocol?
     /// Son günlüğe yazılan ısı basamağı (`ReadPace.thermalLine`).
     private var loggedThermal: Int?
     /// Uygulama çeviri sürerken arka plana geçti (ana ekran, kilit, Resim içinde resim): o an. Öne dönünce süre yazılır.
@@ -1340,6 +1342,12 @@ final class PhoneModel: ObservableObject {
         hostPcDrift = nil
         lgDevModeExpired = false
         let generation = keeperGeneration
+        if androidTVPortObserver == nil {
+            androidTVPortObserver = NotificationCenter.default.addObserver(forName: .androidTVPortChanged, object: nil, queue: .main) { [weak self] note in
+                guard let host = note.userInfo?["host"] as? String, let port = note.userInfo?["port"] as? UInt16 else { return }
+                MainActor.assumeIsolated { self?.androidTVPortChanged(host: host, port: port) }
+            }
+        }
         let keeper = services.makeKeeper(tv: tv, key: store.load(String.self, for: StoreKey.tvKey), params: ["server": serverAddress(for: tv), "key": server.accessKey],
                                          appConnected: { server.tvConnectedOrPairing }, onMoved: { [weak self] moved in
             Task { @MainActor in self?.tvMoved(to: moved) }
@@ -2993,6 +3001,13 @@ final class PhoneModel: ObservableObject {
         }
         if tvAppUpdate?.brand == .samsung, SamsungAppKnowledge.sameHost(tvAppUpdate?.host, host) { tvAppUpdate = nil }
         if let tv, tv.brand == .samsung, SamsungAppKnowledge.sameHost(tv.host, host) { tvAppMissing = true }
+    }
+
+    /// Bekçi kayıtlı kablosuz hata ayıklama portu reddedince ağda bulduğu yeni portla TV uygulamasını açtı (#1757,
+    /// CS-DS23XU): sonraki açma, sürüm denetimi ve güncelleme yeni porta gider. Mac, Windows ve Android ile aynı.
+    func androidTVPortChanged(host: String, port: UInt16) {
+        guard let installed = installedTVApp, installed.brand == .androidTV, installed.host == host, installed.port != port else { return }
+        saveInstalledTVApp(InstalledTVApp(brand: installed.brand, host: host, port: port, version: installed.version))
     }
 
     private func saveInstalledTVApp(_ value: InstalledTVApp) {

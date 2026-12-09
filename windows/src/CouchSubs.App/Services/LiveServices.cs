@@ -438,7 +438,8 @@ public sealed class LiveServices : IAppServices
         void Approve() => onEvent(new TvInstallEvent(TvInstallEventKind.ApproveOnTv));
         // Kablosuz hata ayıklama (Android 11+): TV'de yazan port ve ilk kurulumda eşleme kodu; yoksa 5555 ya da bu TV'nin
         // hatırlanan kablosuz hata ayıklama portu.
-        var port = wireless?.Port ?? await AdbWireless.PortForAsync(host, DataDirectory("adb"));
+        var port = wireless?.Port ?? await AdbWireless.PortForAsync(host, DataDirectory("adb"),
+            log: new TvInstall.InstallLog(TvInstallLogPath).Write);
         var installer = new AndroidTvInstaller(host, DataDirectory("adb"), port)
         {
             Pairing = wireless is { Pairs: true } ? new AdbPairingCode(wireless.PairPort!.Value, wireless.Code!) : null,

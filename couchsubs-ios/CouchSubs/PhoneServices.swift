@@ -205,7 +205,10 @@ final class LivePhoneServices: PhoneServices {
             let locator = AndroidTVLocator(tv: tv, onMoved: { moved in DispatchQueue.main.async { onMoved(moved) } },
                                            log: { InstallLog.shared.write($0) })
             return AndroidTVKeeper(host: tv.host, port: InstalledTVApp.adbPort(for: tv.host), server: server, appConnected: appConnected,
-                                   locator: locator, onOpenResult: onOpenResult)
+                                   locator: locator, onOpenResult: onOpenResult, onPortChanged: { port in
+                // Kablosuz hata ayıklamanın portu değişti, yeni portla açıldı (#1757): kayıt PhoneModel'de güncellenir.
+                NotificationCenter.default.post(name: .androidTVPortChanged, object: nil, userInfo: ["host": tv.host, "port": port])
+            })
         case .samsung:
             SamsungAppKnowledge.installLog = { InstallLog.shared.write($0) }
             let token = SamsungTokenHolder(token: key, onChange: onKey)
