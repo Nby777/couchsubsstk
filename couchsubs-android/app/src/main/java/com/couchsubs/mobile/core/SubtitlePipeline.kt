@@ -208,6 +208,13 @@ class SubtitlePipeline(
     private val learnedPrompts = LearnedPrompts()
     /** Günlüğe son yazılan, hatırlanan ipucu diye atılan satır (her karede yinelenmesin). */
     private var loggedLearnedPrompt = ""
+    /**
+     * Çeviriye giden satırlardan öğrenilen konuşan adları; bozuk okunan etiket bilinen ada düzeltilir ya da atılır
+     * ([SpeakerLabels], #1735). Hat sıfırlanınca unutulmaz.
+     */
+    private val speakerLabels = SpeakerLabels()
+    /** Günlüğe son yazılan etiket onarımı (her karede yinelenmesin). */
+    private var loggedLabelFix = ""
     /** Kamerayla kayan yazı (plaka, tabela) altyazı alanına girse de altyazı sayılmaz ([SceneMotion]). */
     private val sceneMotion = SceneMotion()
     /** Az önce sahne yazısı sayılıp atılan satırın başka okunuşu altyazı olmaz ([SceneTextMemory], #1411). */
@@ -545,8 +552,8 @@ class SubtitlePipeline(
             if (fresh) onLog?.invoke("kendi altyazısı: \"$excerpt\" karede okundu, " +
                 "yok sayıldı (görüntü kaynağı CouchSubs'ın OBS katmanını da içeriyor; OBS'te Kaynak projektörünü seçin)")
         }
-        var rows = learnedPrompts.filter(seen).withLatinLetters().withoutOcrNoise().joiningRows().withoutLeadingMarks()
-            .withoutRepeatedNames()
+        var rows = repairingSpeakerLabels(learnedPrompts.filter(seen).withLatinLetters().withoutOcrNoise()
+            .joiningRows().withoutLeadingMarks().withoutRepeatedNames())
         for (prompt in learnedPrompts.removed) {
             if (prompt == loggedLearnedPrompt) continue
             loggedLearnedPrompt = prompt
@@ -1053,10 +1060,25 @@ class SubtitlePipeline(
         return true
     }
 
+    /**
+     * Bozuk okunan konuşan etiketi bilinen ada düzeltilir ya da atılır ([SpeakerLabels], #1735). Mac/iPhone
+     * (repairingSpeakerLabels) ve Windows (RepairingSpeakerLabels) aynı.
+     */
+    private fun repairingSpeakerLabels(reading: Reading): Reading = Reading(reading.lines.map { line ->
+        val (text, fix) = speakerLabels.repair(line.text)
+        if (fix == null) return@map line
+        val note = fix.name?.let { "konuşan adı: \"${fix.label}:\" bilinen \"$it:\" adının bozuk okunuşu, düzeltildi" }
+            ?: "konuşan adı: \"${fix.label}:\" bozuk okunmuş, bilinen bir ada benzemiyor, atıldı (cümle kaldı)"
+        val fresh = synchronized(lock) { (note != loggedLabelFix).also { loggedLabelFix = note } }
+        if (fresh) onLog?.invoke(note)
+        line.copy(text = text)
+    })
+
     private fun enqueue(source: String, box: TextBox?, capturedAt: Long? = frameAt, ocrMs: Int? = frameOcrMs,
                         firstSeenAt: Long? = frameFirstSeen): (() -> Unit)? {
         if (keepsJittered(source, box)) return null
         if (rejectsImplausible(source)) return null
+        speakerLabels.learn(source)
         val request = Request(source, ++lastRequested, box, session, capturedAt, ocrMs, firstSeenAt, now())
         lineOnScreen = request.number
         lastSent = Sent(source, Rereads.score(source), now())

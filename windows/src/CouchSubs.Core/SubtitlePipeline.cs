@@ -101,6 +101,13 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
     private readonly LearnedPrompts learnedPrompts = new();
     /// <summary>Günlüğe son yazılan, hatırlanan ipucu diye atılan satır (her karede yinelenmesin).</summary>
     private string loggedLearnedPrompt = "";
+    /// <summary>
+    /// Çeviriye giden satırlardan öğrenilen konuşan adları; bozuk okunan etiket bilinen ada düzeltilir ya da atılır
+    /// (SpeakerLabels, #1735). Hat sıfırlanınca unutulmaz.
+    /// </summary>
+    private readonly SpeakerLabels speakerLabels = new();
+    /// <summary>Günlüğe son yazılan etiket onarımı (her karede yinelenmesin).</summary>
+    private string loggedLabelFix = "";
     /// <summary>Kamerayla kayan yazı (plaka, tabela) altyazı alanına girse de altyazı sayılmaz (SceneMotion).</summary>
     private readonly SceneMotion sceneMotion = new();
     /// <summary>Az önce sahne yazısı sayılıp atılan satırın başka okunuşu altyazı olmaz (SceneTextMemory, #1411).</summary>
@@ -620,7 +627,7 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
         }
         // GTA ekran yazısı (silah adı, plaka, tabela, menü) altyazı değildir; konuşmaya yapışsa da çevrilmez.
         if (DropsScreenText?.Invoke() == true) cleaned = cleaned.WithoutScreenText();
-        var rows = cleaned.JoiningRows().WithoutLeadingMarks().WithoutRepeatedNames();
+        var rows = RepairingSpeakerLabels(cleaned.JoiningRows().WithoutLeadingMarks().WithoutRepeatedNames());
         // Sağ alttaki bildirim kartı (#1443) görev/HUD, sahne yazısı ve koyu yazı (kâğıt/tabela) süzgeçlerinden önce
         // ayrılır: altyazı alanı kartı kesse de kartın tamamı kendi yerinde çevrilir (NoticeCard).
         List<(Reading Block, TextBox Card)> cards = [];
@@ -1401,10 +1408,30 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
         return true;
     }
 
+    /// <summary>
+    /// Bozuk okunan konuşan etiketi bilinen ada düzeltilir ya da atılır (SpeakerLabels, #1735). Mac/iPhone
+    /// (repairingSpeakerLabels) ve Android (repairingSpeakerLabels) aynı.
+    /// </summary>
+    private Reading RepairingSpeakerLabels(Reading reading) => new(reading.Lines.Select(line =>
+    {
+        var (text, fix) = speakerLabels.Repair(line.Text);
+        if (fix is null) return line;
+        var note = fix.Name is { } name
+            ? $"konuşan adı: \"{fix.Label}:\" bilinen \"{name}:\" adının bozuk okunuşu, düzeltildi"
+            : $"konuşan adı: \"{fix.Label}:\" bozuk okunmuş, bilinen bir ada benzemiyor, atıldı (cümle kaldı)";
+        if (note != loggedLabelFix)
+        {
+            loggedLabelFix = note;
+            Write(note);
+        }
+        return line with { Text = text };
+    }));
+
     private Action? Enqueue(string source, TextBox? box, ReadInfo? read = null)
     {
         if (KeepsJittered(source, box)) return null;
         if (RejectsImplausible(source)) return null;
+        speakerLabels.Learn(source);
         var request = new Request(++lastRequested, source, box, session)
             { Read = read ?? currentRead ?? new ReadInfo(now(), null, null), EnqueuedAt = now() };
         lineOnScreen = request.Number;

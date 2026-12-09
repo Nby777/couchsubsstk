@@ -26,7 +26,7 @@ public static partial class SpeakerPrefix
     private static partial Regex Pattern();
 
     /// <summary>Büyük harfle başlayıp iki noktayla biten ama ad olmayan oyun başlıkları (SubtitleSegmenter ile aynı).</summary>
-    private static readonly HashSet<string> NotNames =
+    internal static readonly HashSet<string> NotNames =
     [
         "note", "warning", "tip", "hint", "objective", "objectives", "quest", "goal", "new", "reward", "rewards",
         "location", "chapter", "mission", "task", "tutorial", "update", "info", "status", "level", "controls",

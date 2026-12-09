@@ -182,6 +182,11 @@ public final class SubtitlePipeline {
     private var learnedPrompts = LearnedPrompts()
     /// Günlüğe son yazılan, hatırlanan ipucu diye atılan satır (her karede yinelenmesin).
     private var loggedLearnedPrompt = ""
+    /// Çeviriye giden satırlardan öğrenilen konuşan adları; bozuk okunan etiket bilinen ada düzeltilir ya da atılır
+    /// (`SpeakerLabels`, #1735). Hat sıfırlanınca unutulmaz.
+    private let speakerLabels = SpeakerLabels()
+    /// Günlüğe son yazılan etiket onarımı (her karede yinelenmesin).
+    private var loggedLabelFix = ""
     /// Kamerayla kayan yazı (plaka, tabela) altyazı alanına girse de altyazı sayılmaz (`SceneMotion`).
     private var sceneMotion = SceneMotion()
     /// Az önce sahne yazısı sayılıp atılan satırın başka okunuşu altyazı olmaz (`SceneTextMemory`, #1411).
@@ -535,8 +540,8 @@ public final class SubtitlePipeline {
             log("kendi altyazısı: \(SubtitleLog.excerpt(ownLines.map(\.text).joined(separator: " "))) karede okundu, yok "
                 + "sayıldı (görüntü kaynağı CouchSubs'ın OBS katmanını da içeriyor; OBS'te Kaynak projektörünü seçin)")
         }
-        var joined = learnedPrompts.filter(seen).withLatinLetters().withoutOcrNoise().joiningRows().withoutLeadingMarks()
-            .withoutRepeatedNames()
+        var joined = repairingSpeakerLabels(learnedPrompts.filter(seen).withLatinLetters().withoutOcrNoise()
+            .joiningRows().withoutLeadingMarks().withoutRepeatedNames())
         for prompt in learnedPrompts.removed where prompt != loggedLearnedPrompt {
             loggedLearnedPrompt = prompt
             log("tuş ipucu: \(SubtitleLog.excerpt(prompt)) daha önce tuş ipucu sayılan yazının simgesiz okunuşu, çevrilmiyor")
@@ -1093,9 +1098,28 @@ public final class SubtitlePipeline {
         return true
     }
 
+    /// Bozuk okunan konuşan etiketi bilinen ada düzeltilir ya da atılır (`SpeakerLabels`, #1735). Windows
+    /// (RepairingSpeakerLabels) ve Android (repairingSpeakerLabels) aynı.
+    private func repairingSpeakerLabels(_ reading: Reading) -> Reading {
+        Reading(lines: reading.lines.map { line in
+            let (text, fix) = speakerLabels.repair(line.text)
+            guard let fix else { return line }
+            let note = fix.name.map { "konuşan adı: \"\(fix.label):\" bilinen \"\($0):\" adının bozuk okunuşu, düzeltildi" }
+                ?? "konuşan adı: \"\(fix.label):\" bozuk okunmuş, bilinen bir ada benzemiyor, atıldı (cümle kaldı)"
+            if note != loggedLabelFix {
+                loggedLabelFix = note
+                log(note)
+            }
+            var repaired = line
+            repaired.text = text
+            return repaired
+        })
+    }
+
     private func enqueue(_ source: String, box: TextBox?, read: ReadInfo? = nil) {
         if keepsJittered(source, box: box) { return }
         if rejectsImplausible(source) { return }
+        speakerLabels.learn(source)
         lastRequested += 1
         let request = Request(number: lastRequested, source: source, box: box, session: session, read: read ?? currentRead,
                               enqueuedAt: now())
