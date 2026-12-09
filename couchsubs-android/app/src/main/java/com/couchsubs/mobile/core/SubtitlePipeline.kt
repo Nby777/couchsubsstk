@@ -739,7 +739,7 @@ class SubtitlePipeline(
                         }
                         action = StabilizerAction.None
                         lineLeft()
-                    } else if (Rereads.looksMisread(waiting.source)) {
+                    } else if (Rereads.discards(waiting.source)) {
                         // Bekleyen bozuk okumaydı ve yerine başka bir okuma geldi: bozuk okuma çevrilmez.
                         held = null
                     } else if (Rereads.looksMisread(source) && time - waiting.since < waiting.wait) {
@@ -753,7 +753,7 @@ class SubtitlePipeline(
                     }
                 } else if (action.kind != StabilizerKind.NONE) {
                     // Bölge boşaldı ya da eski satır geri geldi: bekleyen temiz satır çevrilir, bozuk okuma çevrilmez.
-                    if (Rereads.looksMisread(waiting.source)) held = null else flushed = flushHeld()
+                    if (Rereads.discards(waiting.source)) held = null else flushed = flushHeld()
                 } else {
                     // Kararlayıcı aynı satır saydı; okuma daha iyiyse (ör. yarım okumanın tamamı) o tutulur.
                     val text = reading.text.trim()

@@ -723,7 +723,7 @@ public final class SubtitlePipeline {
                     }
                     action = .none
                     lineLeft()
-                } else if Rereads.looksMisread(waiting.source) {
+                } else if Rereads.discards(waiting.source) {
                     // Bekleyen bozuk okumaydı ve yerine başka bir okuma geldi: bozuk okuma çevrilmez.
                     held = nil
                     log("bozuk okuma atıldı: \(SubtitleLog.excerpt(waiting.source)) yerine başka satır geldi")
@@ -738,7 +738,7 @@ public final class SubtitlePipeline {
                 }
             case .clear, .restore:
                 // Bölge boşaldı ya da eski satır geri geldi: bekleyen temiz satır çevrilir, bozuk okuma çevrilmez.
-                if Rereads.looksMisread(waiting.source) {
+                if Rereads.discards(waiting.source) {
                     held = nil
                     log("bozuk okuma atıldı: \(SubtitleLog.excerpt(waiting.source)) beklerken kalktı")
                 } else {

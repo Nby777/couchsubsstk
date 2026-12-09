@@ -9,6 +9,18 @@ enum Rereads {
     /// Okuma bozuk mu (OCR izi taşıyor mu).
     static func looksMisread(_ text: String) -> Bool { PackFuzzy.damaged(text) }
 
+    /// Bekleyen bozuk okuma, yerine başka satır gelince ya da bölge boşalınca atılır mı. Yalnız addaki harf ("Andrés:")
+    /// ya da tek bir başıboş harf ("Y 'know") yüzünden bozuk sayılan okunur cümle atılmaz, çevrilir: OCR izi yok
+    /// (`PackFuzzy.readable`), çöp değil, en az üç sözcük ve puanı harflerinin en az yarısı. Gerçek çöp ("Dre'Quan:
+    /// Alight, a)ght,", "Gb tb f.he.") yine atılır (#1735 g1335; Windows: SubtitlePipeline.Discards, Android: Rereads.discards).
+    static func discards(_ text: String) -> Bool {
+        guard looksMisread(text) else { return false }
+        let body = PackFuzzy.withoutNames(text)
+        if !PackFuzzy.readable(body) || OcrNoise.looksGarbled(body) { return true }
+        let words = body.split(whereSeparator: \.isWhitespace).filter { $0.filter(\.isLetter).count >= 2 }.count
+        return words < 3 || score(body) * 2 < body.filter(\.isLetter).count
+    }
+
     /// Okumanın puanı: daha çok gerçek sözcük, daha uzun.
     static func score(_ text: String) -> Int { OcrNoise.score(text) }
 

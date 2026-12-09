@@ -46,6 +46,21 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
     public Func<string, bool> LooksMisread { get; set; } = text => PackFuzzy.Damaged(text) || (ExtraMisreadCheck?.Invoke(text) ?? false);
     /// <summary>Uygulamanın verdiği ek bozuk okuma ölçüsü (Windows'ta yazım denetimi); yoksa yalnız OCR izi kuralı.</summary>
     public static Func<string, bool>? ExtraMisreadCheck { get; set; }
+
+    /// <summary>
+    /// Bekleyen bozuk okuma, yerine başka satır gelince ya da bölge boşalınca atılır mı. Yalnız sözlükte olmayan sözcük
+    /// ("'Ey", "Yknow") ya da addaki harf ("Andrés:") yüzünden bozuk sayılan okunur cümle atılmaz, çevrilir: OCR izi
+    /// yok (<see cref="PackFuzzy.Readable"/>), çöp değil, en az üç sözcük ve puanı harflerinin en az yarısı. Gerçek çöp
+    /// ("Dre'Quan: Alight, a)ght,", "fir nivi", "Defend inve ears") yine atılır (#1735 g1335; Mac/Android: Rereads.discards).
+    /// </summary>
+    private bool Discards(string text)
+    {
+        if (!LooksMisread(text)) return false;
+        var body = SpeakerPrefix.WithoutNames(text);
+        if (!PackFuzzy.Readable(body) || OcrNoise.LooksGarbled(body)) return true;
+        var words = body.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Count(token => token.Count(char.IsLetter) >= 2);
+        return words < 3 || ReadingScore(body) * 2 < body.Count(char.IsLetter);
+    }
     /// <summary>
     /// Okumanın puanı (yüksek: daha çok gerçek sözcük, daha uzun). Bekleme süresince aynı satırın okumalarından en iyisi
     /// seçilir. Uygulama sözlük puanı verebilir (<see cref="ExtraReadingScore"/>); yoksa <see cref="OcrNoise.Score"/>.
@@ -880,7 +895,7 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
                         action = StabilizerAction.None;
                         LineLeft();
                     }
-                    else if (LooksMisread(waiting.Source))
+                    else if (Discards(waiting.Source))
                     {
                         // Bekleyen bozuk okumaydı ve yerine başka bir okuma geldi: bozuk okuma çevrilmez.
                         held = null;
@@ -905,7 +920,7 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
                     // Bölge boşaldı ya da eski satır geri geldi: bekleyen temiz satır her zamanki gibi çevrilir; bozuk
                     // okuma ("Bluffe") çevrilmez.
                     held = null;
-                    if (!LooksMisread(waiting.Source)) flushed = Enqueue(waiting.Source, waiting.Box, waiting.Read);
+                    if (!Discards(waiting.Source)) flushed = Enqueue(waiting.Source, waiting.Box, waiting.Read);
                     else Write($"bozuk okuma atıldı: {SubtitleLog.Excerpt(waiting.Source)} beklerken kalktı");
                 }
                 else if (reading.Text.Trim().Length >= 3 && FindPack(reading.Text) is { } packed)

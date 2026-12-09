@@ -10,6 +10,20 @@ object Rereads {
     /** Okuma bozuk mu (OCR izi taşıyor mu). */
     fun looksMisread(text: String): Boolean = PackFuzzy.damaged(text)
 
+    /**
+     * Bekleyen bozuk okuma, yerine başka satır gelince ya da bölge boşalınca atılır mı. Yalnız addaki harf ("Andrés:")
+     * ya da tek bir başıboş harf ("Y 'know") yüzünden bozuk sayılan okunur cümle atılmaz, çevrilir: OCR izi yok
+     * ([PackFuzzy.readable]), çöp değil, en az üç sözcük ve puanı harflerinin en az yarısı. Gerçek çöp ("Dre'Quan:
+     * Alight, a)ght,", "Gb tb f.he.") yine atılır (#1735 g1335; Windows: SubtitlePipeline.Discards, Mac: Rereads.discards).
+     */
+    fun discards(text: String): Boolean {
+        if (!looksMisread(text)) return false
+        val body = PackFuzzy.withoutNames(text)
+        if (!PackFuzzy.readable(body) || OcrNoise.looksGarbled(body)) return true
+        val words = body.split(Regex("\\s+")).count { token -> token.count { it.isLetter() } >= 2 }
+        return words < 3 || score(body) * 2 < body.count { it.isLetter() }
+    }
+
     /** Okumanın puanı: daha çok gerçek sözcük, daha uzun. */
     fun score(text: String): Int = OcrNoise.score(text)
 
