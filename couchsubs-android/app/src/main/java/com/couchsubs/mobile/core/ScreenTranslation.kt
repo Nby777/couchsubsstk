@@ -322,10 +322,24 @@ object ScreenTranslation {
         )
     }
 
-    /** Baştaki tek rakam simgeden okunmuş ve ardındaki yazı sözlükteki bir arayüz komutu ("9 Store") mu (#1606). */
-    internal fun isDigitMark(words: List<TextWord>): Boolean =
-        words.size >= 2 && words[0].text.length == 1 && words[0].text[0].isDigit() &&
-            UiCommands.translateCommand(words.drop(1).joinToString(" ") { it.text }) != null
+    /**
+     * Baştaki tek rakam simgeden okunmuş ve ardındaki yazı sözlükteki bir arayüz komutu ("9 Store") mu (#1606). Simge tek
+     * parantez ya da çizgiyle de okunuyor ("[7 Game", "[0 Game", "|9 Store"; #1735 beta.125, GTA 6 duraklatma menüsü
+     * "Map [7 Game Store Help Photo Studio Settings": TV'de "[7 Oyun" görünüyordu); ardı bu durumda menü etiketi de olabilir
+     * ("Game"). Yalın rakamın ardı yalnız komut olmalı ("5 Estus Flask", "2 Weapons" sayıdır). Mac/iPhone ve Windows aynı.
+     */
+    internal fun isDigitMark(words: List<TextWord>): Boolean {
+        if (words.size < 2) return false
+        val mark = words[0].text
+        if (mark.length > 2 || mark.count { it in '0'..'9' } != 1 || !mark.all { it in '0'..'9' || it in DIGIT_MARK_STROKES }) {
+            return false
+        }
+        val rest = words.drop(1).joinToString(" ") { it.text }
+        return UiCommands.translateCommand(rest) != null || (mark.length == 2 && UiCommands.translateLabel(rest) != null)
+    }
+
+    /** Simgenin rakamla birlikte okunan kenarı ("[7", "(0", "|9"). */
+    private const val DIGIT_MARK_STROKES = "[]()|¦"
 
     /** Yalnız noktalamadan oluşan parça simge değildir ("...", "-"). */
     private const val PUNCTUATION = ".,!?…:;-–—'\"’”"

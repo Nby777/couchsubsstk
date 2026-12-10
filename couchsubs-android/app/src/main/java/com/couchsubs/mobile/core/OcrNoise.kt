@@ -316,7 +316,7 @@ object OcrNoise {
      * Mac/iPhone (OcrNoise.nameMark) ve Windows (OcrNoise.NameMark) aynı kuralı uygular.
      */
     private fun nameMark(tokens: List<String>, index: Int): Boolean? {
-        val token = tokens[index]
+        var token = tokens[index]
         if (isLooseMark(token, index > 0)) return false
         // Konuşan adının önündeki tek büyük simge harfi ("J Lucia: All that,"; #1576 beta.121).
         if (token.length == 1 && token[0].isUpperCase() && token[0].lowercaseChar() in GLYPH_LETTERS &&
@@ -326,6 +326,14 @@ object OcrNoise {
         if (token == "It:" || token == "lt:") {
             val first = tokens.getOrNull(index + 1)?.trimStart('"', '\'', '“', '‘')?.firstOrNull() ?: return null
             return if (first.isLetter() && first.isUpperCase()) false else null
+        }
+        // Açılan parantezli "I" ("[I Whole world is just full…"; #1735 beta.125, GTA 6): satırda kapanışı yoksa renkli adın
+        // okunuşudur, ardından gelen sözcük aynı koşulla (büyük harf, zamir değil) bakılır. "(I mean)", "(I Want You) is…"
+        // gibi kapanan parantez korunur.
+        if (token.length >= 2 && (token[0] == '[' || token[0] == '(')) {
+            val close = if (token[0] == '[') ']' else ')'
+            if (tokens.any { close in it }) return null
+            token = token.substring(1)
         }
         if (token[0] != 'I' || !token.drop(1).all { it in ".,;:-–—" }) return null
         var next = index + 1

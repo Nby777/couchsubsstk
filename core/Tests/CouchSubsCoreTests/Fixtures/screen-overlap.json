@@ -1,5 +1,5 @@
 {
- "about": "#827: aynı yazının iki okunuşu tek satır kalır (duplicateShare), ayrı katmanların aynı yeri çizen kutularından en son gelen kalır (coverShare), satırın başındaki/sonundaki simge kırıntısı kutunun dışında kalır (withoutEdgeMarks). Mac ScreenOverlapTests.swift, Windows ScreenOverlapTests.cs ve Android ScreenOverlapTest.kt aynı dosyayı okur (Android: fixtures kopyası).",
+ "about": "#827: aynı yazının iki okunuşu tek satır kalır (duplicateShare), ayrı katmanların aynı yeri çizen kutularından en son gelen kalır (coverShare), satırın başındaki/sonundaki simge kırıntısı kutunun dışında kalır (withoutEdgeMarks; #1735: simgenin '[7', '|9' okunuşu da). Mac ScreenOverlapTests.swift, Windows ScreenOverlapTests.cs ve Android ScreenOverlapTest.kt aynı dosyayı okur (Android: fixtures kopyası).",
  "edges": [
   { "name": "dükkân simgesi '<' okunmuş, sözcük yerleri kestirilir", "text": "< Store", "box": [0.12, 0.45, 0.235, 0.49],
     "expect": { "text": "Store", "box": [0.15285714285714286, 0.45, 0.235, 0.49] } },
@@ -22,7 +22,18 @@
     "expect": { "text": "Store", "box": [0.068, 0.4, 0.125, 0.44] } },
   { "name": "#1606 dükkân simgesi '9', sözcük yerleri kestirilir", "text": "9 STORE", "box": [0.1, 0.1, 0.2, 0.13],
     "expect": { "text": "STORE", "box": [0.1285714285714286, 0.1, 0.2, 0.13] } },
-  { "name": "sayılı eşya satırı dokunulmaz", "text": "5 Estus Flask", "box": [0.1, 0.1, 0.2, 0.13], "expect": { "text": "5 Estus Flask", "box": [0.1, 0.1, 0.2, 0.13] } }
+  { "name": "sayılı eşya satırı dokunulmaz", "text": "5 Estus Flask", "box": [0.1, 0.1, 0.2, 0.13], "expect": { "text": "5 Estus Flask", "box": [0.1, 0.1, 0.2, 0.13] } },
+  { "name": "#1735 simge köşeli parantezle '[7' okunmuş, ardı menü etiketi", "text": "[7 Game", "box": [0.2, 0.4, 0.28, 0.44],
+    "words": [ { "text": "[7", "box": [0.2, 0.4, 0.222, 0.44] }, { "text": "Game", "box": [0.23, 0.4, 0.28, 0.44] } ],
+    "expect": { "text": "Game", "box": [0.23, 0.4, 0.28, 0.44] } },
+  { "name": "#1735 simge '[0', ardı iki sözcüklü menü etiketi", "text": "[0 Game Store", "box": [0.2, 0.4, 0.33, 0.44],
+    "words": [ { "text": "[0", "box": [0.2, 0.4, 0.222, 0.44] }, { "text": "Game", "box": [0.23, 0.4, 0.28, 0.44] }, { "text": "Store", "box": [0.285, 0.4, 0.33, 0.44] } ],
+    "expect": { "text": "Game Store", "box": [0.23, 0.4, 0.33, 0.44] } },
+  { "name": "#1735 simge çizgiyle '|9' okunmuş, ardı arayüz komutu", "text": "|9 Store", "box": [0.03, 0.4, 0.125, 0.44],
+    "words": [ { "text": "|9", "box": [0.03, 0.4, 0.055, 0.44] }, { "text": "Store", "box": [0.068, 0.4, 0.125, 0.44] } ],
+    "expect": { "text": "Store", "box": [0.068, 0.4, 0.125, 0.44] } },
+  { "name": "parantezli rakamın ardı sözlükte değilse dokunulmaz", "text": "[5 Estus Flask", "box": [0.1, 0.1, 0.2, 0.13], "expect": { "text": "[5 Estus Flask", "box": [0.1, 0.1, 0.2, 0.13] } },
+  { "name": "yalın rakamın ardı yalnız menü etiketiyse sayıdır", "text": "2 Weapons", "box": [0.1, 0.1, 0.2, 0.13], "expect": { "text": "2 Weapons", "box": [0.1, 0.1, 0.2, 0.13] } }
  ],
  "overlap": [
   { "name": "yarısı üstte", "a": [0.07, 0.26, 0.11, 0.29], "b": [0.07, 0.245, 0.26, 0.275], "share": 0.5 },

@@ -312,7 +312,7 @@ public enum OcrNoise {
     /// Ili. You see..."; "I, for one" ve "I, Jason" kalır). Kekeleyen "I-I" ve "I - I don't know." dokunulmaz.
     /// Windows (OcrNoise.NameMark) ve Android (OcrNoise.nameMark) aynı kuralı uygular.
     private static func nameMark(_ tokens: [String], at index: Int) -> Bool? {
-        let token = tokens[index]
+        var token = tokens[index]
         if isLooseMark(token, afterMark: index > 0) { return false }
         // Konuşan adının önündeki tek büyük simge harfi ("J Lucia: All that,"; #1576 beta.121).
         if token.count == 1, let c = token.first, c.isUppercase, let lower = c.lowercased().first, glyphLetters.contains(lower),
@@ -324,6 +324,14 @@ public enum OcrNoise {
                   let first = tokens[index + 1].drop(while: { "\"'“‘".contains($0) }).first,
                   first.isLetter, first.isUppercase else { return nil }
             return false
+        }
+        // Açılan parantezli "I" ("[I Whole world is just full…"; #1735 beta.125, GTA 6): satırda kapanışı yoksa renkli adın
+        // okunuşudur, ardından gelen sözcük aynı koşulla (büyük harf, zamir değil) bakılır. "(I mean)", "(I Want You) is…"
+        // gibi kapanan parantez korunur.
+        if let open = token.first, open == "[" || open == "(", token.count >= 2 {
+            let close: Character = open == "[" ? "]" : ")"
+            if tokens.contains(where: { $0.contains(close) }) { return nil }
+            token.removeFirst()
         }
         guard token.first == "I", token.dropFirst().allSatisfy({ ".,;:-–—".contains($0) }) else { return nil }
         var next = index + 1

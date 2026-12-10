@@ -57,7 +57,7 @@ object UiCommands {
         "RESUME" to "Sürdür", "QUIT" to "Çık", "NEXT" to "İleri", "PREVIOUS" to "Önceki", "ALL" to "Tümü",
         "NONE" to "Hiçbiri", "DEFAULT" to "Varsayılan", "APPLY" to "Uygula", "RESET" to "Sıfırla",
         "INVENTORY" to "Envanter", "OUTFITS" to "Kıyafetler", "OUTFIT" to "Kıyafet", "WEAPONS" to "Silahlar",
-        "STATS" to "İstatistikler", "GAME" to "Oyun", "BRIEF" to "Özet", "PROGRESS" to "İlerleme", "VEHICLES" to "Araçlar",
+        "STATS" to "İstatistikler", "GAME" to "Oyun", "GAME STORE" to "Oyun mağazası", "BRIEF" to "Özet", "PROGRESS" to "İlerleme", "VEHICLES" to "Araçlar",
         "ANIMALS" to "Hayvanlar",
         // Aksiyon RPG envanter ve seviye ekranının tek sözcüklü başlıkları (#1774, Lies of P): menü durumu dışında
         // okunan alanda kısa yazı süzgeci (en az 8 harf, iki sözcük) bunları gürültü sayıp atıyordu; sözlükteki etiket

@@ -355,10 +355,22 @@ public static class ScreenTranslation
         };
     }
 
-    /// <summary>Baştaki tek rakam simgeden okunmuş ve ardındaki yazı sözlükteki bir arayüz komutu ("9 Store") mu (#1606).</summary>
-    internal static bool IsDigitMark(IReadOnlyList<TextWord> words) =>
-        words.Count >= 2 && words[0].Text.Length == 1 && char.IsDigit(words[0].Text[0])
-        && UiCommands.TranslateCommand(string.Join(' ', words.Skip(1).Select(word => word.Text))) is not null;
+    /// <summary>Baştaki tek rakam simgeden okunmuş ve ardındaki yazı sözlükteki bir arayüz komutu ("9 Store") mu (#1606). Simge
+    /// tek parantez ya da çizgiyle de okunuyor ("[7 Game", "[0 Game", "|9 Store"; #1735 beta.125, GTA 6 duraklatma menüsü
+    /// "Map [7 Game Store Help Photo Studio Settings": TV'de "[7 Oyun" görünüyordu); ardı bu durumda menü etiketi de olabilir
+    /// ("Game"). Yalın rakamın ardı yalnız komut olmalı ("5 Estus Flask", "2 Weapons" sayıdır). Mac/iPhone ve Android aynı.</summary>
+    internal static bool IsDigitMark(IReadOnlyList<TextWord> words)
+    {
+        if (words.Count < 2) return false;
+        var mark = words[0].Text;
+        if (mark.Length > 2 || mark.Count(char.IsAsciiDigit) != 1 || !mark.All(c => char.IsAsciiDigit(c) || DigitMarkStrokes.Contains(c)))
+            return false;
+        var rest = string.Join(' ', words.Skip(1).Select(word => word.Text));
+        return UiCommands.TranslateCommand(rest) is not null || (mark.Length == 2 && UiCommands.TranslateLabel(rest) is not null);
+    }
+
+    /// <summary>Simgenin rakamla birlikte okunan kenarı ("[7", "(0", "|9").</summary>
+    private const string DigitMarkStrokes = "[]()|¦";
 
     /// <summary>Yalnız noktalamadan oluşan parça simge değildir ("...", "-").</summary>
     private const string Punctuation = ".,!?…:;-–—'\"’”";

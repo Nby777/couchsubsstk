@@ -306,11 +306,24 @@ public enum ScreenTranslation {
         return trimmed
     }
 
-    /// Baştaki tek rakam simgeden okunmuş ve ardındaki yazı sözlükteki bir arayüz komutu ("9 Store") mu (#1606).
+    /// Baştaki tek rakam simgeden okunmuş ve ardındaki yazı sözlükteki bir arayüz komutu ("9 Store") mu (#1606). Simge tek
+    /// parantez ya da çizgiyle de okunuyor ("[7 Game", "[0 Game", "|9 Store"; #1735 beta.125, GTA 6 duraklatma menüsü
+    /// "Map [7 Game Store Help Photo Studio Settings": TV'de "[7 Oyun" görünüyordu); ardı bu durumda menü etiketi de
+    /// olabilir ("Game"). Yalın rakamın ardı yalnız komut olmalı ("5 Estus Flask", "2 Weapons" sayıdır). Windows
+    /// (ScreenTranslation.IsDigitMark) ve Android (ScreenTranslation.isDigitMark) aynı.
     static func isDigitMark(_ words: [TextWord]) -> Bool {
-        guard words.count >= 2, words[0].text.count == 1, words[0].text.first?.isNumber == true else { return false }
-        return UiCommands.translateCommand(words.dropFirst().map(\.text).joined(separator: " ")) != nil
+        guard words.count >= 2 else { return false }
+        let mark = Array(words[0].text)
+        let digits = mark.filter { $0.isASCII && $0.isNumber }
+        guard digits.count == 1, mark.count <= 2, mark.allSatisfy({ ($0.isASCII && $0.isNumber) || digitMarkStrokes.contains($0) })
+        else { return false }
+        let rest = words.dropFirst().map(\.text).joined(separator: " ")
+        if UiCommands.translateCommand(rest) != nil { return true }
+        return mark.count == 2 && UiCommands.translateLabel(rest) != nil
     }
+
+    /// Simgenin rakamla birlikte okunan kenarı ("[7", "(0", "|9").
+    private static let digitMarkStrokes = Set("[]()|¦")
 
     /// Yalnız noktalamadan oluşan parça simge değildir ("...", "-").
     private static let punctuation = Set(".,!?…:;-–—'\"’”")

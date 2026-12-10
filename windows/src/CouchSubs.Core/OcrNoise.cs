@@ -351,6 +351,15 @@ public static partial class OcrNoise
         if (token is "It:" or "lt:")
             return index + 1 < tokens.Length && tokens[index + 1].TrimStart('"', '\'', '“', '‘').FirstOrDefault() is var first
                    && char.IsLetter(first) && char.IsUpper(first) ? false : null;
+        // Açılan parantezli "I" ("[I Whole world is just full…"; #1735 beta.125, GTA 6): satırda kapanışı yoksa renkli adın
+        // okunuşudur, ardından gelen sözcük aynı koşulla (büyük harf, zamir değil) bakılır. "(I mean)", "(I Want You) is…"
+        // gibi kapanan parantez korunur.
+        if (token.Length >= 2 && token[0] is '[' or '(')
+        {
+            var close = token[0] == '[' ? ']' : ')';
+            if (tokens.Any(t => t.Contains(close))) return null;
+            token = token[1..];
+        }
         if (token[0] != 'I' || !token.Skip(1).All(c => ".,;:-–—".Contains(c))) return null;
         var next = index + 1;
         while (next < tokens.Length && (LeadingMark(tokens[next]) is not null || IsLooseMark(tokens[next], true))) next++;

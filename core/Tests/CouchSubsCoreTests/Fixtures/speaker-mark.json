@@ -1,5 +1,5 @@
 {
-  "about": "Konuşmanın başında kesmeyle okunan \"'II\" (\"I'll\"ın baştaki I'sı kaçmış; #1443 beta.113: \"Stranger: 'II bet you did.\") I'll yazılır. Satır başındaki konuşma işaretinin okunuşu ve aynı repliğin iki okunuşunun birbirinin yerine geçmesi (GitHub #1443; #1576 beta.120 GTA 6: renkli konuşan adı \"I\", \"I.\", \"I:\", \"I -\", \"I, Ili.\", \"I h:\", \"f.\" okunuyor, satır TV'ye başında bu işaretle gidiyordu; beta.121: \"Y\", \"(Y.\", \"yr\", \"h' y\" okunuşu da; GTA 6, Windows beta.112 günlüğünden sentetik örnekler). Mac/iPhone SpeakerMarkTests.swift, Windows SpeakerMarkTests.cs ve Android SpeakerMarkTest.kt bu dosyayı okur. clean: OcrNoise.clean (tek parça okunan satır); joined: OcrNoise.withoutLeadingMark (ayrı okunan işaret parçasının satır birleşince yapıştığı hali); pool: LinePool.accepts; stabilizer: okumalar 100 ms arayla verilir, boş olmayan tepkiler (tür: metin) sırayla. #1443 beta.113 (GTA 6, Windows): işarete yapışan tire, alt çizgi, tırnak ve madde imi (\".1-\", \"1_•\", \"lil.--\", \"Ill..\\\"\", \"•I\") de işarettir. speaker: SpeakerPrefix.parse (renkli adın iki noktası \"):\" okunuyor; \"Karin):\" adı \"Karin\"). prefixedReread: SubtitlePipeline.isPrefixedReread (az önce çevrilen cümlenin başına çöp ya da bozuk okunmuş konuşan adı eklenmiş hali yeni satır değildir, yeniden çevrilmez). trailing: OcrNoise.withoutTrailingMark (satır sonundaki eşsiz kapanış imi; others: okumanın öbür satırları; #1735 beta.124 \"You in?)\").",
+  "about": "Konuşmanın başında kesmeyle okunan \"'II\" (\"I'll\"ın baştaki I'sı kaçmış; #1443 beta.113: \"Stranger: 'II bet you did.\") I'll yazılır. Satır başındaki konuşma işaretinin okunuşu ve aynı repliğin iki okunuşunun birbirinin yerine geçmesi (GitHub #1443; #1576 beta.120 GTA 6: renkli konuşan adı \"I\", \"I.\", \"I:\", \"I -\", \"I, Ili.\", \"I h:\", \"f.\" okunuyor, satır TV'ye başında bu işaretle gidiyordu; beta.121: \"Y\", \"(Y.\", \"yr\", \"h' y\" okunuşu da; GTA 6, Windows beta.112 günlüğünden sentetik örnekler). Mac/iPhone SpeakerMarkTests.swift, Windows SpeakerMarkTests.cs ve Android SpeakerMarkTest.kt bu dosyayı okur. clean: OcrNoise.clean (tek parça okunan satır); joined: OcrNoise.withoutLeadingMark (ayrı okunan işaret parçasının satır birleşince yapıştığı hali); pool: LinePool.accepts; stabilizer: okumalar 100 ms arayla verilir, boş olmayan tepkiler (tür: metin) sırayla. #1443 beta.113 (GTA 6, Windows): işarete yapışan tire, alt çizgi, tırnak ve madde imi (\".1-\", \"1_•\", \"lil.--\", \"Ill..\\\"\", \"•I\") de işarettir. speaker: SpeakerPrefix.parse (renkli adın iki noktası \"):\" okunuyor; \"Karin):\" adı \"Karin\"). prefixedReread: SubtitlePipeline.isPrefixedReread (az önce çevrilen cümlenin başına çöp ya da bozuk okunmuş konuşan adı eklenmiş hali yeni satır değildir, yeniden çevrilmez). trailing: OcrNoise.withoutTrailingMark (satır sonundaki eşsiz kapanış imi; others: okumanın öbür satırları; #1735 beta.124 \"You in?)\"). #1735 beta.125: satır başında kapanışı olmayan \"[I\" ya da \"(I\" ardından büyük harfli, zamir olmayan sözcük gelirse renkli adın okunuşudur (\"[I Whole world…\"); \"(I mean)\" gibi kapanan parantez kalır.",
   "clean": [
     { "in": "It: Oh, fuck.", "out": "Oh, fuck." },
     { "in": "II Let's go.", "out": "Let's go." },
@@ -87,6 +87,8 @@
     { "in": "k' ) N' v You a bitch, yo' mama's a bitch! She ain't raise you right,", "out": "You a bitch, yo' mama's a bitch! She ain't raise you right," },
     { "in": ") What the hell, What- what are you doing?", "out": "What the hell, What- what are you doing?" },
     { "in": "(III There's this race-a-thon thing happening for the local", "out": "There's this race-a-thon thing happening for the local" },
+    { "in": "[I Whole world is just full of weak, pussy-ass motherfuckers, now.", "out": "Whole world is just full of weak, pussy-ass motherfuckers, now." },
+    { "in": "[I Love you] is a song.", "out": "[I Love you] is a song." },
     { "in": "'Ay, what's up, people? Woo!", "out": "'Ay, what's up, people? Woo!" },
     { "in": "(Laughs) What the hell?", "out": "(Laughs) What the hell?" },
     { "in": "O'Neil: Get down!", "out": "O'Neil: Get down!" },
@@ -113,7 +115,14 @@
   "joined": [
     { "in": "[i Little digging, I should be able to figure out", "out": "Little digging, I should be able to figure out" },
     { "in": "[l Get down!", "out": "Get down!" },
-    { "in": "(I Want You is a song.", "out": "(I Want You is a song." },
+    { "in": "(I Want You) is a song.", "out": "(I Want You) is a song." },
+    { "in": "[I Whole world is just full of weak, pussy-ass motherfuckers, now.", "out": "Whole world is just full of weak, pussy-ass motherfuckers, now." },
+    { "in": "(I Whole world is just full of weak, pussy-ass motherfuckers, now.", "out": "Whole world is just full of weak, pussy-ass motherfuckers, now." },
+    { "in": "[I. Get the fuck out of here!", "out": "Get the fuck out of here!" },
+    { "in": "(I mean) That's the job.", "out": "(I mean) That's the job." },
+    { "in": "(I mean it.", "out": "(I mean it." },
+    { "in": "[I I'm not going back.", "out": "[I I'm not going back." },
+    { "in": "Then I said [DAVY!] Come back!", "out": "Then I said [DAVY!] Come back!" },
     { "in": "It: Oh, fuck.", "out": "Oh, fuck." },
     { "in": "It: I don't know.", "out": "I don't know." },
     { "in": "It: what now?", "out": "It: what now?" },
