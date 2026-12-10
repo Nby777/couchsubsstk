@@ -112,7 +112,6 @@ fun SettingsScreen(onBack: (() -> Unit)?, actions: SettingsActions, initialPage:
             modifier = Modifier.padding(top = Tokens.Space.inline)) {
             LogoMark(28.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Tokens.Space.micro)) {
-                Text("CouchSubs", style = Tokens.Type.headline, color = Tokens.Color.text)
                 Text("${BuildConfig.VERSION_NAME} · " + stringResource(R.string.settings_copyright), style = Tokens.Type.small, color = Tokens.Color.secondary)
                 Text(stringResource(R.string.perde_free_no_account), style = Tokens.Type.small, color = Tokens.Color.tertiary)
             }
@@ -219,10 +218,10 @@ internal fun AboutDialog(onDismiss: () -> Unit) {
     if (sendingLog) LogSendDialog { sendingLog = false }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("CouchSubs ${BuildConfig.VERSION_NAME}") },
+        title = { Text("PS5 Altyazı ${BuildConfig.VERSION_NAME}") },
         text = {
             Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Tokens.Space.inline)) {
-                Text("© 2026 Enmera", style = Tokens.Type.caption, color = Tokens.Color.secondary)
+                Text("© 2026 Enmera · Değiştiren: ST Studio", style = Tokens.Type.caption, color = Tokens.Color.secondary)
                 Text(stringResource(R.string.about_body), style = Tokens.Type.body, color = Tokens.Color.secondary)
                 // Uygulamanın günlükleri tek dosyada, kişisel veri maskelenmiş (iPhone'da da aynı; masaüstünde "Günlük
                 // dosyasını göster").

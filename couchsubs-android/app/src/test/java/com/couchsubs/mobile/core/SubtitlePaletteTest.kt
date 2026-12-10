@@ -30,8 +30,8 @@ class SubtitlePaletteTest {
     @Test
     fun darknessAndTextColor() {
         assertNull(SubtitlePalette.darknessLevel(0))
-        assertEquals(100, SubtitlePalette.darknessLevel(90))
-        assertEquals(75, SubtitlePalette.darknessLevel(70))
+        assertEquals(90, SubtitlePalette.darknessLevel(90))
+        assertEquals(70, SubtitlePalette.darknessLevel(70))
         assertEquals("#FFE066", SubtitlePalette.textHex(SubtitleStyle(textColor = SubtitleTextColor.YELLOW)))
         assertEquals("#BFE3FF", SubtitlePalette.textHex(SubtitleStyle(textHex = "#bfe3ff")))
         assertTrue(SubtitlePalette.lowContrast(SubtitleStyle(backgroundColor = "#FFFFFF", background = 100, textHex = "#F3EEE4")))

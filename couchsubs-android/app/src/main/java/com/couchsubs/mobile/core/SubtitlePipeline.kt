@@ -240,6 +240,9 @@ class SubtitlePipeline(
 
     /** Altyazı günlüğü (Mac/iPhone `onLog`, Windows `Log`): şimdilik sahne yazısı sayılıp atılan bloklar. */
     var onLog: ((String) -> Unit)? = null
+
+    /** Ayarlar › Okuma: gevşek konuşan adı kuralları (varsayılan kapalı). */
+    var nameRules: NameRules = NameRules.OFF
     /**
      * Altyazı alanında konuşan adıyla başlayan bir satır okundu (her okumada) ya da altyazı alanından okunan konuşma
      * satırı ([SilenceWatch.isSpokenLine], adı olmasa da) çevrilip gönderiliyor. Hizmet ekran yazısı bulucusuna bildirir
@@ -553,7 +556,7 @@ class SubtitlePipeline(
                 "yok sayıldı (görüntü kaynağı CouchSubs'ın OBS katmanını da içeriyor; OBS'te Kaynak projektörünü seçin)")
         }
         var rows = repairingSpeakerLabels(learnedPrompts.filter(seen).withLatinLetters().withoutOcrNoise()
-            .joiningRows().withoutLeadingMarks().withoutRepeatedNames())
+            .joiningRows(nameRules).withoutLeadingMarks().withoutRepeatedNames())
         for (prompt in learnedPrompts.removed) {
             if (prompt == loggedLearnedPrompt) continue
             loggedLearnedPrompt = prompt

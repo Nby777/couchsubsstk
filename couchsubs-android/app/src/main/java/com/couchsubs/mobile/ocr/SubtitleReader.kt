@@ -7,6 +7,8 @@ import com.couchsubs.mobile.core.Reading
 import com.couchsubs.mobile.core.TextBox
 import com.couchsubs.mobile.core.TextLine
 import com.couchsubs.mobile.core.TextWord
+import kotlin.math.abs
+import kotlin.math.sqrt
 import com.couchsubs.mobile.remoteplay.VideoFrame
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
@@ -53,11 +55,93 @@ class RegionPixels(
 class SubtitleReader(language: String = "en") : AutoCloseable {
     // Oyunun dili Japoncaysa Japonca modeli (uygulamayla gelir); diğer diller (en, de, fr, es) Latin modeliyle okunur
     // (Mac/iPhone VisionReader(language:) ile aynı seçim).
-    private val recognizer = if (language == "ja")
-        TextRecognition.getClient(com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions.Builder().build())
-    else TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    private val recognizer = when (language) {
+        "ja" -> TextRecognition.getClient(com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions.Builder().build())
+        "zh" -> TextRecognition.getClient(com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions.Builder().build())
+        else -> TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    }
 
     companion object {
+        /**
+         * Ayarlar › Okuma › "Farklı renkli ya da küçük konuşan adını algıla" (varsayılan kapalı): satırın ilk bir iki
+         * sözcüğü geri kalandan belirgin renkte ya da daha küçükse (RDR2: gri küçük "Dutch" + beyaz cümle) "Ad: cümle" olur.
+         */
+        @Volatile var speakerColorNames: Boolean = false
+
+        /**
+         * Sözcüklerin yazı rengi: kutularındaki en parlak %30 pikselin ortalaması (R, G, B, parlaklık); yeterli piksel yoksa
+         * null. Renk düzlemi yoksa gri tonla bakılır.
+         */
+        private fun ink(pixels: RegionPixels, words: List<TextWord>, color: ((Int, Int) -> Int)?): IntArray? {
+            val samples = ArrayList<IntArray>()
+            for (word in words) {
+                val box = word.box
+                val x0 = (box.left * pixels.width).toInt().coerceIn(0, pixels.width - 1)
+                val x1 = (box.right * pixels.width).toInt().coerceIn(x0 + 1, pixels.width)
+                val y0 = (box.top * pixels.height).toInt().coerceIn(0, pixels.height - 1)
+                val y1 = (box.bottom * pixels.height).toInt().coerceIn(y0 + 1, pixels.height)
+                var y = y0
+                while (y < y1) {
+                    var x = x0
+                    while (x < x1) {
+                        val luma = pixels.nv21[y * pixels.width + x].toInt() and 0xff
+                        samples.add(intArrayOf(luma, color?.invoke(x, y) ?: ((luma shl 16) or (luma shl 8) or luma)))
+                        x += 2
+                    }
+                    y += 2
+                }
+            }
+            if (samples.size < 12) return null
+            samples.sortByDescending { it[0] }
+            val top = samples.take(maxOf(6, samples.size * 3 / 10))
+            val red = top.map { (it[1] shr 16) and 0xff }.average().toInt()
+            val green = top.map { (it[1] shr 8) and 0xff }.average().toInt()
+            val blue = top.map { it[1] and 0xff }.average().toInt()
+            return intArrayOf(red, green, blue, top.map { it[0] }.average().toInt())
+        }
+
+        /** Satırın başındaki kaç sözcük konuşan adı: 0, 1 ya da 2. Renk belirgin farklıysa ya da ad belirgin küçük ve renk biraz farklıysa. */
+        private fun nameWordCount(words: List<TextWord>, pixels: RegionPixels, color: ((Int, Int) -> Int)?): Int {
+            for (count in 1..2) {
+                if (words.size < count + 2) break
+                val name = words.take(count)
+                val rest = words.drop(count)
+                val looksLikeName = name.all { word ->
+                    val text = word.text.trim()
+                    text.length >= 2 && text.first().isUpperCase() && text.none { it in ".,!?;:…0123456789" }
+                }
+                if (!looksLikeName) continue
+                val a = ink(pixels, name, color) ?: continue
+                val b = ink(pixels, rest, color) ?: continue
+                val distance = sqrt(((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])).toDouble())
+                val lumaGap = abs(a[3] - b[3])
+                val nameHeight = name.map { it.box.bottom - it.box.top }.average()
+                val restHeight = rest.map { it.box.bottom - it.box.top }.average()
+                val strong = distance >= 55 || lumaGap >= 35
+                val small = restHeight > 0 && nameHeight <= 0.75 * restHeight && distance >= 25
+                if (strong || small) return count
+            }
+            return 0
+        }
+
+        /**
+         * Karenin altyazı bölgesi (okuma sonrası): adı ayrı renkte ya da küçük yazılmış satırlar "Ad: cümle" biçimine
+         * çevrilir; sonraki aşamalar [SpeakerPrefix] ile adı ayırıp renklendirir.
+         */
+        private fun markNames(lines: List<TextLine>, pixels: RegionPixels): List<TextLine> {
+            if (!speakerColorNames) return lines
+            val color = pixels.color
+            return lines.map { line ->
+                val words = line.words ?: return@map line
+                if (words.size < 3 || line.text.contains(':')) return@map line
+                val count = nameWordCount(words, pixels, color)
+                if (count == 0) return@map line
+                val name = words.take(count).joinToString(" ") { it.text.trim() }
+                val rest = words.drop(count).joinToString(" ") { it.text.trim() }
+                line.copy(text = "$name: $rest", words = null)
+            }
+        }
+
         /**
          * Karenin (Y düzlemi) bölgesini NV21 gri görüntüye kopyalar (en ve boy çift sayıya yuvarlanır). [reuse]: boyu
          * tutuyorsa dizileri yeniden kullanılır (artık kullanılmayan önceki kopya; bütün kare kopyası her turda yeni ~4 MB
@@ -134,7 +218,7 @@ class SubtitleReader(language: String = "en") : AutoCloseable {
             }
         }
         // Yukarıdan aşağı (ML Kit blok sırası her zaman öyle değil).
-        return Reading(lines.sortedBy { it.box?.top ?: 0.0 })
+        return Reading(markNames(lines, pixels).sortedBy { it.box?.top ?: 0.0 })
     }
 
     override fun close() = recognizer.close()

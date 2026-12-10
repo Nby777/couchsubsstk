@@ -269,7 +269,7 @@ class AppSettings(context: Context) : AreaStore {
 
     /** Ortak havuz: varsayılan açık (masaüstüyle aynı), ayarlardan kapatılır. */
     var sharePool: Boolean
-        get() = prefs.getBoolean("sharePool", true)
+        get() = prefs.getBoolean("sharePool", false)
         set(value) = prefs.edit().putBoolean("sharePool", value).apply()
 
     /** Oynanan oyun paketle tanınmazsa çeviri başladıktan iki dakika sonra bir kez sorulur (bkz. GameSense). */
@@ -401,6 +401,21 @@ class AppSettings(context: Context) : AreaStore {
     var setTextApart: Boolean
         get() = prefs.getBoolean("setTextApart", true)
         set(value) = prefs.edit().putBoolean("setTextApart", value).apply()
+
+    /** Oyunun dili "Otomatik algıla" mı (varsayılan evet): Latin harfli diller (en, de, fr, es, tr) cümle cümle tanınır. */
+    var autoLanguage: Boolean
+        get() = prefs.getBoolean("autoLanguage", true)
+        set(value) = prefs.edit().putBoolean("autoLanguage", value).apply()
+
+    /** Ayarlar › Okuma: adı farklı renkte ya da cümleden küçük yazılmış konuşanı (RDR2 gibi) algıla. */
+    var nameSmall: Boolean
+        get() = prefs.getBoolean("nameSmall", false)
+        set(value) = prefs.edit().putBoolean("nameSmall", value).apply()
+
+    /** Ayarlar › Okuma: cümlenin üstünde ayrı satırda duran kısa adı altyazıya ekle. */
+    var nameAbove: Boolean
+        get() = prefs.getBoolean("nameAbove", false)
+        set(value) = prefs.edit().putBoolean("nameAbove", value).apply()
 
     /**
      * "Konuşan adını renklendir": satır başındaki konuşan adı o konuşanın renginde görünür; cümle her zaman "Yazı rengi"nde
@@ -839,7 +854,7 @@ class AppSettings(context: Context) : AreaStore {
             "characterColors", "nameOnly", "hdmiInput", "speakerColors", "tvOverlayZoom")
 
         /** Oyunun dili seçenekleri (Mac/iPhone LanguageCard ile aynı sıra). */
-        val GAME_LANGUAGES = listOf("en", "ja", "de", "fr", "es")
+        val GAME_LANGUAGES = listOf("en", "ja", "zh", "fr", "es", "de", "tr")
 
         /** Yüzde ölçekle yazı boyu (yuvarlanır). */
         fun scaledFontSize(base: Int, percent: Int): Int =
@@ -939,7 +954,7 @@ class AppSettings(context: Context) : AreaStore {
 
     /** Profil › Kullanım verisi: hata ve kullanım istatistikleri (Firebase, Meta olay adları). Varsayılan açık. */
     var usageData: Boolean
-        get() = prefs.getBoolean("usageData", true)
+        get() = prefs.getBoolean("usageData", false)
         set(value) = prefs.edit().putBoolean("usageData", value).apply()
 
     /** Tanıtım (3 sayfa) ve ana ekran turu (4 adım) bir kez gösterilir. */

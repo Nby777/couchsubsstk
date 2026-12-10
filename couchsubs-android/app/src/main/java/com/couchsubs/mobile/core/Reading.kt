@@ -58,6 +58,16 @@ data class TextLine(
 data class TextWord(val text: String, val box: TextBox)
 
 /**
+ * Ayarlar › Okuma: iki gevşek konuşan adı kuralı, ikisi de varsayılan kapalı. [smallName]: cümleden küçük yazılmış kısa ad
+ * (RDR2 gibi), cümlenin yanında ya da üstünde. [nameAbove]: cümlenin hemen üstünde ayrı satırda duran kısa ad (boyu fark
+ * etmez). Ad bulununca "Ad: cümle" olur ve konuşan adı sayılıp kendi rengini alır.
+ */
+data class NameRules(val smallName: Boolean = false, val nameAbove: Boolean = false) {
+    val any get() = smallName || nameAbove
+    companion object { val OFF = NameRules() }
+}
+
+/**
  * Yazının içindeki kumanda simgesi ("Hold △ to sprint"). Yazı tanıma simgeyi harf sanır ("A", "Ä") ya da hiç okumaz;
  * [text] okunan hali (boş olabilir), [box] karedeki yeri, [image] kareden kesilen simgenin PNG'si (data: adresi;
  * kesilemediyse null). Windows: Reading.cs IconSlot.
@@ -128,6 +138,9 @@ class Reading(lines: List<TextLine>) {
 
         /** Tek başına okunan adın altındaki cümle ona aittir: aradaki boşluk en çok satır yüksekliğinin bu katı. */
         const val NAME_ABOVE_GAP = 1.5
+
+        /** [NameRules.smallName]: ad satırının yüksekliği cümle satırınınkinin en çok bu katıdır. */
+        const val SMALL_NAME_RATIO = 0.8
 
         /**
          * Aynı bloğun satırları arasındaki en büyük boşluk (satır yüksekliğine oranla). GTA 6 gibi geniş satır aralıklı
@@ -269,7 +282,9 @@ class Reading(lines: List<TextLine>) {
      * için görev/HUD satırı sayılıp ([StickyRows]) atılıyor, ad yalnız konuşan değişince görünüyordu; aynı satırda ama ayrı
      * okunan ad ise ayrı blok sayılıp hiç gösterilmiyordu. Yerleri bilinmeyen satırlarda ad alttaki satıra katılır.
      */
-    fun joiningRows(): Reading {
+    fun joiningRows(rules: NameRules = NameRules.OFF): Reading {
+        val marked = markingLooseNames(rules)
+        if (marked !== this) return marked.joiningRows()
         if (lines.size < 2) return this
         if (lines.any { it.box == null }) return joiningSpeakerNames()
         val rows = mutableListOf<TextLine>()
@@ -284,6 +299,51 @@ class Reading(lines: List<TextLine>) {
             }
         }
         return Reading(rows.sortedBy { it.box!!.top }).joiningSpeakerNames()
+    }
+
+    /**
+     * [rules] açıksa iki kuraldan birine uyan kısa ad satırının sonuna ":" ekler; sonra [joiningRows] onu cümlesiyle
+     * birleştirir ("John" + "We should go." → "John: We should go."). Satırların hepsinin yeri bilinmelidir.
+     */
+    internal fun markingLooseNames(rules: NameRules): Reading {
+        if (!rules.any || lines.size < 2 || lines.any { it.box == null }) return this
+        val result = lines.toMutableList()
+        var changed = false
+        for (index in lines.indices) {
+            val name = lines[index]
+            val box = name.box ?: continue
+            if (!looksLikeLooseName(name.text)) continue
+            val height = box.bottom - box.top
+            val hasSentence = lines.indices.any { other ->
+                val otherBox = lines[other].box
+                other != index && otherBox != null && looseSentence(lines[other].text) && partnerFits(rules, box, height, otherBox)
+            }
+            if (!hasSentence) continue
+            result[index] = name.copy(text = name.text.trim() + ":")
+            changed = true
+        }
+        return if (changed) Reading(result) else this
+    }
+
+    private fun looksLikeLooseName(text: String): Boolean {
+        val trimmed = text.trim()
+        if (trimmed.length !in 2..24 || trimmed.any { it in ".!?,;:…0123456789" }) return false
+        val words = trimmed.split(Regex("\\s+"))
+        return words.size in 1..3 && words.all { it.first().isUpperCase() } && trimmed.count { it.isLetter() } >= 2
+    }
+
+    private fun looseSentence(text: String): Boolean =
+        text.count { it.isLetter() } >= 4 && (text.trim().split(Regex("\\s+")).size >= 2 || text.any { it in ".!?" }) &&
+            SpeakerPrefix.nameOnly(text) == null && SpeakerPrefix.split(text) == null
+
+    private fun partnerFits(rules: NameRules, name: TextBox, height: Double, other: TextBox): Boolean {
+        val otherHeight = other.bottom - other.top
+        val above = other.top >= name.top + height / 2 &&
+            other.top - name.bottom <= NAME_ABOVE_GAP * maxOf(height, otherHeight) &&
+            minOf(other.right, name.right) - maxOf(other.left, name.left) > 0
+        val beside = other.left > name.left && nameRow(other, name)
+        val smaller = otherHeight > 0 && height <= SMALL_NAME_RATIO * otherHeight
+        return (rules.nameAbove && above) || (rules.smallName && smaller && (above || beside))
     }
 
     private fun sameRow(next: TextBox, row: TextBox): Boolean {

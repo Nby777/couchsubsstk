@@ -161,7 +161,10 @@ fun SettingsPage(page: SettingsPageId, onBack: () -> Unit, onOpen: (SettingsPage
         when (page) {
             SettingsPageId.TRANSLATION -> TranslationPage(onOpen, actions)
             SettingsPageId.SUBTITLES -> SubtitlesPage(onOpen)
-            SettingsPageId.READING -> ReadingPage(onOpen)
+            SettingsPageId.READING -> {
+                ReadingPage(onOpen)
+                AdvancedPage()
+            }
             SettingsPageId.DEVICES -> DevicesPage(actions)
             SettingsPageId.APP -> AppPage(onOpen, actions)
             SettingsPageId.ADVANCED -> AdvancedPage()
@@ -239,15 +242,22 @@ private fun TranslationPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsA
         // Oyunun dili; çeviri her zaman Türkçeye (çevrimiçi motorlar yalnız İngilizce oyunları çevirir; iPhone ile aynı not).
         SettingUnit(stringResource(R.string.ss_game_language),
             stringResource(if (engine != EngineChoice.FREE) R.string.set_language_note else R.string.ss_translated_into)) {
-            val languages = AppSettings.GAME_LANGUAGES
-            Segmented(languages.map { code -> stringResource(when (code) {
-                "ja" -> R.string.set_lang_ja
-                "de" -> R.string.set_lang_de
-                "fr" -> R.string.set_lang_fr
-                "es" -> R.string.set_lang_es
-                else -> R.string.set_lang_en
-            }) }, languages.indexOf(language)) { index ->
-                language = languages[index]; settings.sourceLanguage = language
+            var auto by remember { mutableStateOf(settings.autoLanguage) }
+            RowItem(stringResource(R.string.set_lang_auto), if (auto) "✓" else null, onClick = {
+                auto = true; settings.autoLanguage = true; language = "en"; settings.sourceLanguage = "en"
+            })
+            for (code in AppSettings.GAME_LANGUAGES) {
+                RowItem(stringResource(when (code) {
+                    "ja" -> R.string.set_lang_ja
+                    "zh" -> R.string.set_lang_zh
+                    "fr" -> R.string.set_lang_fr
+                    "es" -> R.string.set_lang_es
+                    "de" -> R.string.set_lang_de
+                    "tr" -> R.string.set_lang_tr
+                    else -> R.string.set_lang_en
+                }), if (!auto && language == code) "✓" else null, onClick = {
+                    auto = false; settings.autoLanguage = false; language = code; settings.sourceLanguage = code
+                })
             }
         }
     }
@@ -376,7 +386,7 @@ private fun LookTiles() {
             else stringResource(R.string.ss_darkness_note)
         SettingUnit(stringResource(R.string.ss_darkness), darknessNote) {
             val level = SubtitlePalette.darknessLevel(style.background)
-            Segmented(listOf(stringResource(R.string.ss_low), stringResource(R.string.set_darkness_medium), stringResource(R.string.ss_full)),
+            Segmented(listOf("%70", "%80", "%90"),
                 level?.let { SubtitlePalette.darkness.indexOf(it) } ?: -1) { index ->
                 if (style.background == 0) return@Segmented
                 look.change { tvBackground = SubtitlePalette.darkness[index] }
@@ -639,6 +649,20 @@ private fun swatchName(name: String): String = stringResource(when (name) {
     "Green" -> R.string.set_color_green
     "Orange" -> R.string.set_color_orange
     "Red" -> R.string.set_color_red
+    "Rose" -> R.string.set_color_rose
+    "Hot Pink" -> R.string.set_color_hot_pink
+    "Orchid" -> R.string.set_color_orchid
+    "Lavender" -> R.string.set_color_lavender
+    "Coral" -> R.string.set_color_coral
+    "Sky" -> R.string.set_color_sky
+    "Royal Blue" -> R.string.set_color_royal_blue
+    "Steel" -> R.string.set_color_steel
+    "Teal" -> R.string.set_color_teal
+    "Mint" -> R.string.set_color_mint
+    "Lime" -> R.string.set_color_lime
+    "Gold" -> R.string.set_color_gold
+    "Peach" -> R.string.set_color_peach
+    "Silver" -> R.string.set_color_silver
     else -> R.string.set_color_blue
 })
 
@@ -861,6 +885,12 @@ private fun DevicesPage(actions: SettingsActions) {
         if (settings.xbox) RowItem("Xbox", settings.xboxConsole?.name ?: stringResource(R.string.profile_not_paired), onClick = actions.onPairing)
         else {
             RowItem(stringResource(R.string.settings_ps5), settings.console?.name ?: stringResource(R.string.profile_not_paired), onClick = actions.onPairing)
+            var confirmUnpair by remember { mutableStateOf(false) }
+            if (settings.console != null) RowItem(
+                stringResource(if (confirmUnpair) R.string.set_unpair_confirm else R.string.set_unpair),
+                settings.console?.name,
+                onClick = { if (confirmUnpair) { settings.console = null; confirmUnpair = false } else confirmUnpair = true },
+            )
             RowItem(stringResource(R.string.profile_psn),
                 stringResource(if (settings.accountId != null) R.string.profile_psn_linked_short else R.string.profile_psn_missing), onClick = actions.onPsn)
         }
@@ -1099,8 +1129,8 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     // Gizlilik: ortak havuz ve kullanım verisi (eski Oyun Paketleri sayfasındaydı).
     Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
         SectionTitle(stringResource(R.string.ss_privacy))
-        SwitchRow(stringResource(R.string.set_pool), stringResource(R.string.set_pool_note), pool) { pool = it; settings.sharePool = it }
-        SwitchRow(stringResource(R.string.set_usage), stringResource(R.string.profile_usage_note), usage) { usage = it; Services.setUsageData(it) }
+        if (false) SwitchRow(stringResource(R.string.set_pool), stringResource(R.string.set_pool_note), pool) { pool = it; settings.sharePool = it }
+        if (false) SwitchRow(stringResource(R.string.set_usage), stringResource(R.string.profile_usage_note), usage) { usage = it; Services.setUsageData(it) }
         SettingsLinkRow(stringResource(R.string.ss_data_privacy), stringResource(R.string.ss_data_privacy_note)) {
             open(context, context.getString(R.string.url_privacy))
         }
@@ -1128,7 +1158,7 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     }
     Tile(Modifier.fillMaxWidth(), spacing = 0.dp) {
         SettingsLinkRow(stringResource(R.string.ss_setup_again), stringResource(R.string.ss_setup_again_note)) { confirmSetupAgain = true }
-        SettingsLinkRow(stringResource(R.string.set_advanced), stringResource(R.string.ss_advanced_note)) { onOpen(SettingsPageId.ADVANCED) }
+        if (false) SettingsLinkRow(stringResource(R.string.set_advanced), stringResource(R.string.ss_advanced_note)) { onOpen(SettingsPageId.ADVANCED) }
     }
     if (showAbout) AboutDialog { showAbout = false }
     if (sendingLog) LogSendDialog { sendingLog = false }
@@ -1164,12 +1194,20 @@ private fun AdvancedPage() {
         var partialWait by remember { mutableStateOf(settings.partialWaitMs) }
         var beside by remember { mutableStateOf(settings.screenTextBeside) }
         var setTextApart by remember { mutableStateOf(settings.setTextApart) }
+        var nameSmall by remember { mutableStateOf(settings.nameSmall) }
+        var nameAbove by remember { mutableStateOf(settings.nameAbove) }
         Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
             SectionTitle(stringResource(R.string.set_reading))
             WaitSlider(stringResource(R.string.set_misread), stringResource(R.string.set_misread_note), misreadWait) { misreadWait = it; settings.misreadWaitMs = it }
             WaitSlider(stringResource(R.string.set_partial), stringResource(R.string.set_partial_note), partialWait) { partialWait = it; settings.partialWaitMs = it }
             SwitchRow(stringResource(R.string.set_fast_check), stringResource(R.string.settings_fast_reading_short), fastReading) {
                 fastReading = it; settings.fastSubtitleDetection = it
+            }
+            SwitchRow(stringResource(R.string.set_name_small), stringResource(R.string.set_name_small_note), nameSmall) {
+                nameSmall = it; settings.nameSmall = it; com.couchsubs.mobile.ocr.SubtitleReader.speakerColorNames = it
+            }
+            SwitchRow(stringResource(R.string.set_name_above), stringResource(R.string.set_name_above_note), nameAbove) {
+                nameAbove = it; settings.nameAbove = it
             }
         }
         Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {

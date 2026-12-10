@@ -253,7 +253,7 @@ fun MainScreen(
                             statusOk = targetReady, iconTone = IconTone.AMBER, onClick = onTarget) },
                     )
                     // Paket karosu: kapak yığını, başlık ve not tek satır, sağda `›`; paketler kapalıysa nötr "Kapalı" etiketi.
-                    Box(mark(TourStep.PACKS)) {
+                    if (false) Box(mark(TourStep.PACKS)) {
                         Tile(Modifier.fillMaxWidth(), onClick = onPacks) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {
                                 CoverStack(coverTitles)
@@ -624,8 +624,6 @@ fun PacksScreen(onBack: () -> Unit, packInUse: String?, onSettings: () -> Unit =
                     Pill(if (list.isEmpty()) stringResource(R.string.packs_free) else stringResource(R.string.packs_free_count, list.size))
                 }
             }, bottom = {
-                SecondaryButton(stringResource(if (busy) R.string.packs_updating_short else R.string.packs_refresh),
-                    enabled = !busy) { updateNow() }
             }) {
                 Text(stringResource(R.string.packs_auto), style = Tokens.Type.body, color = Tokens.Color.secondary)
                 // Paketleri açıp kapatma, Yalnız Paket ve oyun sorusu Ayarlar › Çeviri'de (iPhone ile aynı; eskiden burada da
@@ -639,14 +637,13 @@ fun PacksScreen(onBack: () -> Unit, packInUse: String?, onSettings: () -> Unit =
                         }), onClick = onSettings)
                 }
                 // Güncelleme hatası sessizce yutulmaz (iPhone'daki gibi): ulaşılamazsa telefondaki paketlerin kullanıldığı yazar.
-                when (status) {
+                if (false) when (status) {
                     Services.PackStatus.DOWNLOADING -> Text(stringResource(R.string.packs_updating), style = Tokens.Type.caption, color = Tokens.Color.secondary)
                     Services.PackStatus.OFFLINE -> NoteTile(stringResource(R.string.packs_offline))
                     Services.PackStatus.FAILED -> NoteTile(stringResource(R.string.packs_failed))
                     else -> {}
                 }
                 if (catalog == null) Text(stringResource(R.string.packs_loading), style = Tokens.Type.body, color = Tokens.Color.secondary)
-                else if (list.isEmpty()) NoteTile(stringResource(R.string.packs_none_yet), Tokens.Color.secondary)
                 // Perde kapak rafı: yatay kayan 3:4 tipografik kapaklar; oynanan paketin kapağı amber halka ve kendi renginden
                 // ışıma. Kapağa dokunmak paketi açar ya da kapatır (anahtar; seçim titreşimi).
                 if (list.isNotEmpty()) CoverShelf(stringResource(R.string.perde_installed_packs)) {
@@ -673,7 +670,7 @@ fun PacksScreen(onBack: () -> Unit, packInUse: String?, onSettings: () -> Unit =
                     }
                 }
                 ImportedPacksSection()
-                Tile(Modifier.fillMaxWidth()) {
+                if (false) Tile(Modifier.fillMaxWidth()) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {
                         TileIcon(Icons.Filled.Refresh)
                         Column(verticalArrangement = Arrangement.spacedBy(Tokens.Space.hair)) {

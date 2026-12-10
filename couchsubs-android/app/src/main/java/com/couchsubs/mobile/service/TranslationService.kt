@@ -895,7 +895,10 @@ class TranslationService : Service() {
         val free = MlKitTranslator(if (english) cache(MlKitTranslator.ENGINE_ID)
             else TranslationCache.shared(File(filesDir, "Translations"), MlKitTranslator.ENGINE_ID, settings.sourceLanguage),
             if (english) glossary else Glossary.Empty, settings.sourceLanguage).also { freeTranslator = it }
-        val translator = engineTranslator(free)
+        val translator = com.couchsubs.mobile.translation.LatinLanguageRouter.wrap(engineTranslator(free), english && settings.autoLanguage) { lang ->
+            MlKitTranslator(TranslationCache.shared(File(filesDir, "Translations"), MlKitTranslator.ENGINE_ID, lang), Glossary.Empty, lang)
+                .also { runCatching { it.prepare(false, 20) } }
+        }
         val subtitleServer = SubtitleServer(instanceId = installationId(this), key = settings.subtitleAccessKey, obsOverlay = assets.open("obs-overlay.html").bufferedReader().use { it.readText() },
             secondScreenPage = assets.open("second-screen.html").bufferedReader().use { it.readText() }).also { server = it }
         subtitleServer.pairing.setSession(true)
@@ -1020,6 +1023,8 @@ class TranslationService : Service() {
             subtitleServer, { detector.menu || regionWatcher?.mapRecentlyRead == true }, { diag(it) })
         menuSender = held
         pipeline =SubtitlePipeline(translator, held).apply {
+            nameRules = com.couchsubs.mobile.core.NameRules(settings.nameSmall, settings.nameAbove)
+            com.couchsubs.mobile.ocr.SubtitleReader.speakerColorNames = settings.nameSmall
             // GTA 6'nın altyazısı beyazdır: telefon bulunamasa da sohbet balonları (açık zeminde koyu yazı) altyazı olmaz.
             lightInkGame = playsGta6
             // Altyazı alanında konuşan adıyla satır okundu: ekranda menü yok (#1240).

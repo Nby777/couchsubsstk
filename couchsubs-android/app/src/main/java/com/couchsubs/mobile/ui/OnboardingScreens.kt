@@ -71,9 +71,9 @@ import kotlinx.coroutines.withContext
 /** Karşılama: üç sayfa, yatay kaydırma, nokta göstergesi; otomatik geçiş yok. */
 @Composable
 fun WelcomeScreen(onDemo: () -> Unit = {}, onDone: () -> Unit) {
-    val pager = rememberPagerState { 3 }
+    val pager = rememberPagerState { 2 }
     val scope = rememberCoroutineScope()
-    val last = pager.currentPage == 2
+    val last = pager.currentPage == 1
     // Açılış sesi yalnız ilk açılışta ve Ayarlar › Temel › Açılış Sesi açıkken (Mac ve iPhone ile aynı).
     LaunchedEffect(Unit) { if (Services.settings.startupSound && !Services.settings.welcomeSeen) StartupChime.play() }
     // Perde: karşılamada ortam ışığı; başlık üstte, örnek kart altında; ilerleme noktaları (etkin nokta amber ve uzun).
@@ -85,7 +85,7 @@ fun WelcomeScreen(onDemo: () -> Unit = {}, onDone: () -> Unit) {
         }
     }, bottom = {
         Row(Modifier.clearAndSetSemantics { }, horizontalArrangement = Arrangement.spacedBy(Tokens.Space.inline)) {
-            repeat(3) { index ->
+            repeat(2) { index ->
                 val on = pager.currentPage == index
                 val width by animateDpAsState(if (on) 24.dp else 8.dp, perdeTween(Tokens.Motion.medium, gate), label = "dot")
                 Box(Modifier.size(width, 8.dp).background(if (on) Tokens.Color.accent else Tokens.Color.borderStrong, CircleShape))
@@ -111,7 +111,7 @@ fun WelcomeScreen(onDemo: () -> Unit = {}, onDone: () -> Unit) {
                             }
                         }
                     }
-                    1 -> {
+                    -1 -> {
                         Heading(stringResource(R.string.welcome2_title), stringResource(R.string.welcome2_body))
                         // Tipografik kapak rafı: hazır paketli oyunlar (gerçek kapak görseli yok).
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {

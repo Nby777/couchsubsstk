@@ -22,7 +22,7 @@ class MlKitTranslator(
     private val cache: TranslationCache = TranslationCache(),
     private val glossary: Glossary = Glossary.Empty,
     /** Oyunun dili (Ayarlar › Konsol ve Kaynak › Oyunun dili; en, ja, de, fr, es). */
-    source: String = "en",
+    private val source: String = "en",
 ) : TextTranslator, AutoCloseable {
     companion object {
         /** Kalıcı önbellek dosyasındaki motor adı; metin hattı değişince ([FreeTranslation.PIPELINE_VERSION]) bu da değişir. */
@@ -41,7 +41,7 @@ class MlKitTranslator(
         ModelDownloadRecovery.retryOnce { await(translator.downloadModelIfNeeded(conditions), timeoutSeconds) }
     }
 
-    override fun translate(text: String): String = line.translate(text)
+    override fun translate(text: String): String = if (source == "tr") text else line.translate(text)
 
     override fun noteSpeaker(name: String) = line.noteSpeaker(name)
 
@@ -52,7 +52,7 @@ class MlKitTranslator(
     fun separate(): TextTranslator = FreeLineTranslator(cache, glossary, engine = ::machine)
 
     /** Hazır metni ML Kit'e verir. */
-    private fun machine(input: String): String = await(translator.translate(input), 10)
+    private fun machine(input: String): String = if (source == "tr") input else await(translator.translate(input), 10)
 
     override fun close() = translator.close()
 
