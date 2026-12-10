@@ -44,7 +44,6 @@ jobs:
           path: couchsubs-android/app/build/reports/tests
 
   apk:
-    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
