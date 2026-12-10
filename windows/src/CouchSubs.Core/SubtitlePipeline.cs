@@ -1489,6 +1489,8 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
             Write(request, $"{SubtitleLog.Excerpt(source)} → pakette yok, atlandı");
             return missed is null ? null : () => missed(source);
         }
+        // Çeviri sürerken TV'deki örtü yeni İngilizce satırı da kaplasın.
+        AnnounceBox(box, source);
         if (inFlight is not { } current)
         {
             Write(request, $"{SubtitleLog.Excerpt(source)} → çeviriye");
@@ -1518,6 +1520,26 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
             }
         }
         return missed is null ? null : () => missed(source);
+    }
+
+    /// <summary>TV'ye son giden altyazı kutusu (altyazıyla ya da <see cref="AnnounceBox"/> ile); aynı kutu yeniden gönderilmez.</summary>
+    private TextBox? announcedBox;
+
+    /// <summary>
+    /// Çeviriye giden yeni satırın kutusu çeviri beklenmeden TV'ye gider (<c>subtitle-box</c> olayı). TV örtüyü ekrandaki eski
+    /// Türkçeyle birlikte yeni İngilizce satıra büyütür. Eskiden örtü çeviri gelene kadar önceki satırın kutusunda kalıyor,
+    /// daha geniş yeni satır yanlardan görünüyordu: TCL Android TV katmanı, GTA 6, iki kayıtta 420 yeni satırın 171'i eski
+    /// örtünün dışındaydı, taşma çoğunlukla yan başına 40-160 piksel (1920 genişlikte). Ekrandaki satırın uzamış ya da yeniden
+    /// okunmuş hali (<see cref="RevisesShown"/>) gönderilmez: yanındaki satırdan kırıntı karışan okumanın kutusu 3-4 satır
+    /// boyunda olabiliyor; TV aynı çeviriyle gelen böyle okumada örtüyü büyütmüyor. Kilit içinde çağrılır ve kutuyu hemen
+    /// gönderir (yayın beklemez): çeviri hemen dönerse (önbellek) <see cref="Pump"/> altyazıyı kilit bırakılmadan gönderiyor,
+    /// kutu sonraya kalsa altyazıdan sonra gidiyordu. Mac/iPhone (announceBox) ve Android (announceBox) aynı.
+    /// </summary>
+    private void AnnounceBox(TextBox? box, string source)
+    {
+        if (box is not { } b || announcedBox == b || RevisesShown(source)) return;
+        announcedBox = b;
+        sender.SendSubtitleBox(b);
     }
 
     /// <summary>
@@ -1978,6 +2000,7 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
                 sentClearance = null;
                 sender.SendObjective(null);
             }
+            announcedBox = null;
             notices.Reset();
             loggedCard = "";
             Echo?.Reset();
@@ -2045,7 +2068,11 @@ public sealed class SubtitlePipeline(ITextReader reader, ITextTranslator transla
     /// <summary>Çeviri ekrana gider; kendi altyazısı süzgeci onu hatırlar.</summary>
     private void Send(string translation, string source, int durationMs, TextBox? box, bool replaces)
     {
-        lock (gate) silence.Sent();
+        lock (gate)
+        {
+            silence.Sent();
+            announcedBox = box;
+        }
         Own.Record(translation, source, durationMs);
         // Altyazı alanından okunup çevrilen konuşma satırı (adı olmasa da) ekranda menü olmadığını gösterir: ara sahnede
         // ekran yazıları bir an menü sanılınca satır bekletilmesin (#1240). Menü etiketi konuşma satırı sayılmaz.

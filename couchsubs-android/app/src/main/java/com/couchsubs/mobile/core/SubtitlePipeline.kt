@@ -1103,6 +1103,8 @@ class SubtitlePipeline(
             onLog?.invoke("#${request.number} \"${excerpt(source)}\" → pakette yok, atlandı")
             return missed?.let { callback -> { callback(source) } }
         }
+        // Çeviri sürerken TV'deki örtü yeni İngilizce satırı da kaplasın.
+        announceBox(box, source)
         val current = inFlight
         if (current == null) {
             inFlight = request
@@ -1116,6 +1118,25 @@ class SubtitlePipeline(
             if (!current.superseded && !current.abandoned && current.session == session && TextMatch.isLooseGrowth(source, current.source)) current.superseded = true
         }
         return missed?.let { callback -> { callback(source) } }
+    }
+
+    /** TV'ye son giden altyazı kutusu (altyazıyla ya da [announceBox] ile); aynı kutu yeniden gönderilmez. */
+    private var announcedBox: TextBox? = null
+
+    /**
+     * Çeviriye giden yeni satırın kutusu çeviri beklenmeden TV'ye gider (`subtitle-box` olayı). TV örtüyü ekrandaki eski
+     * Türkçeyle birlikte yeni İngilizce satıra büyütür. Eskiden örtü çeviri gelene kadar önceki satırın kutusunda kalıyor,
+     * daha geniş yeni satır yanlardan görünüyordu: TCL Android TV katmanı, GTA 6, iki kayıtta 420 yeni satırın 171'i eski
+     * örtünün dışındaydı, taşma çoğunlukla yan başına 40-160 piksel (1920 genişlikte). Ekrandaki satırın uzamış ya da yeniden
+     * okunmuş hali ([revisesShown]) gönderilmez: yanındaki satırdan kırıntı karışan okumanın kutusu 3-4 satır boyunda
+     * olabiliyor; TV aynı çeviriyle gelen böyle okumada örtüyü büyütmüyor. Kilit içinde çağrılır ve kutuyu hemen
+     * gönderir (yayın beklemez): çeviri başka iş parçacığında başlıyor; önbellekten hemen dönerse altyazı, kilitten sonra
+     * gönderilecek kutunun önüne geçebiliyordu. Mac/iPhone (announceBox) ve Windows (AnnounceBox) aynı.
+     */
+    private fun announceBox(box: TextBox?, source: String) {
+        if (box == null || box == announcedBox || revisesShown(source)) return
+        announcedBox = box
+        sender.sendSubtitleBox(box)
     }
 
     // Tam okuma geri gelirse aradaki kısalmış kayıtları birleştir; sıra ve okuma zamanı korunur.
@@ -1371,11 +1392,15 @@ class SubtitlePipeline(
         if (stabilizer.reset() == StabilizerAction.Clear) clearScreen()
         own.reset()
         lastSentBox = null
+        announcedBox = null
     }
 
     /** Çeviri ekrana gider; kendi altyazısı süzgeci onu hatırlar. */
     private fun send(translation: String, source: String, durationMs: Int, box: TextBox?, replaces: Boolean) {
-        synchronized(lock) { silence.sent() }
+        synchronized(lock) {
+            silence.sent()
+            announcedBox = box
+        }
         own.record(translation, source, durationMs)
         lastSentBox = box
         // Altyazı alanından okunup çevrilen konuşma satırı (adı olmasa da) ekranda menü olmadığını gösterir: ara sahnede
